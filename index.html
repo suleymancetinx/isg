@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İSG Paneli – Zonguldak İl Müftülüğü</title>
+<meta name="theme-color" content="#fbf5f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f8f7;--card:#fff;--tx:#10201e;--mu:#667b77;--pr:#0f766e;--pt:#fff;--bd:#e4ebe9;--sh:0 1px 2px #0000000a,0 6px 18px #0000000a;--ok:#166534;--wa:#92400e;--er:#b91c1c;--okb:#dcfce7;--wab:#fef3c7;--erb:#fee2e2}
+:root[data-t=dark]{color-scheme:dark;--bg:#0b1211;--card:#142120;--tx:#e8f2f0;--mu:#8fa8a3;--pr:#2dd4bf;--pt:#04201c;--bd:#233836;--sh:none;--ok:#86efac;--wa:#fcd34d;--er:#fca5a5;--okb:#12381f;--wab:#3a2e0a;--erb:#431414}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Roboto,Arial,Helvetica,sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--tx)}
+header h1{flex:1;margin:0;font-size:1.25rem;font-weight:700}
+.ib{background:none;border:0;color:inherit;font-size:1.4rem;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.ib:hover{background:var(--bd)}
+.ib:focus-visible,.btn:focus-visible,.nav button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hb{display:grid;gap:6px;place-content:center;justify-items:start}.hb i{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;transition:.25s}.hb i:nth-child(2){width:13px}
+body.o .hb i:nth-child(1){transform:translateY(4.25px) rotate(45deg)}body.o .hb i:nth-child(2){width:22px;transform:translateY(-4.25px) rotate(-45deg)}
+.nav{position:fixed;inset:0 auto 0 0;width:min(270px,80vw);background:var(--card);z-index:7;padding:calc(18px + env(safe-area-inset-top)) 12px 16px;transform:translateX(-105%);transition:transform .22s;border-radius:0 22px 22px 0;box-shadow:0 0 40px #0004}
+body.o .nav{transform:none}
+.brand{font-weight:800;font-size:1.25rem;color:var(--pr);padding:4px 14px 16px}
+.nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);font:inherit;padding:13px 16px;border-radius:14px;cursor:pointer;margin-bottom:2px}
+.nav button.a{background:var(--pr);color:var(--pt);font-weight:700}
+.ov{position:fixed;inset:0;background:#0006;z-index:6;display:none}body.o .ov{display:block}
+main{max-width:720px;margin:0 auto;padding:6px 14px 14px}
+h2{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:26px 4px 8px}
+.mu,small{color:var(--mu)}small{display:block;font-size:.88rem}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;transition:transform .12s}
+.card:active{transform:scale(.99)}
+.card.c{display:block}
+.card>div:first-child{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;color:var(--mu);font-size:.88rem}.stat b{display:block;font-size:2rem;line-height:1.1;font-weight:700;color:var(--tx)}
+.stat.er{background:var(--erb)}.stat.er,.stat.er b{color:var(--er)}.stat.wa{background:var(--wab)}.stat.wa,.stat.wa b{color:var(--wa)}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:600;margin:4px 4px 0 0;white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.wa{background:var(--wab);color:var(--wa)}.chip.er{background:var(--erb);color:var(--er)}
+.btn{background:var(--pr);color:var(--pt);border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:none;color:var(--pr);box-shadow:inset 0 0 0 1.5px var(--pr)}.btn.d{background:var(--er);color:#fff}.btn.s{padding:7px 14px;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;font-size:2rem;z-index:4;box-shadow:0 8px 22px #0f766e66;padding:0}
+dialog{width:min(520px,94vw);max-height:90vh;border:0;border-radius:24px;background:var(--card);color:var(--tx);padding:20px;box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog h3{margin:0 0 4px;font-size:1.2rem}
+.x{position:sticky;top:0;float:right;width:40px;height:40px;margin:-8px -8px 0 8px;border:0;border-radius:50%;background:var(--bg);color:var(--tx);font-size:1.1rem;cursor:pointer;z-index:1}.x:focus-visible{outline:3px solid #f59e0b}
+label{display:block;margin-top:14px;font-weight:600;font-size:.88rem;color:var(--mu)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;padding:12px 14px;font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid transparent;border-radius:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr)}
+textarea{min-height:110px}
+.ck{display:flex;align-items:center;gap:10px;font-weight:400;font-size:1rem;color:var(--tx);padding:6px 0}.ck input{width:20px;height:20px;margin:0;accent-color:var(--pr)}
+.fl{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}.fl .btn{white-space:nowrap}
+.who{font-size:.85rem;color:var(--mu);margin:2px 4px 12px}
+
+pre{white-space:pre-wrap;font:inherit;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{:root[data-t]{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#999;--sh:none}header,.nav,.ov,.fab,.np,dialog{display:none!important}body{padding:0}.card{break-inside:avoid;border:1px solid #999}}
+
+/* ---- Modern görünüm, fill-up hover, alt bilgi ---- */
+:root{--pd:#0a5c55}:root[data-t=dark]{--pd:#5eead4}
+body{background:radial-gradient(800px 300px at 50% -140px,color-mix(in srgb,var(--pr) 18%,transparent),transparent) no-repeat,var(--bg);padding-bottom:0}
+.brand2{flex:1;min-width:0;line-height:1.15}.brand2 small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.brand2 b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,var(--tx),var(--pr));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin:10px 4px 6px}
+.card,.stat{border-radius:22px;box-shadow:var(--sh),0 0 0 1px var(--bd)}
+.stat b{font-size:2.2rem;font-weight:800}
+.card{transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}}
+.btn{background:var(--pr) linear-gradient(var(--pd),var(--pd)) no-repeat bottom/100% 0;transition:background-size .3s ease,color .3s,transform .15s}
+.btn.g{background:transparent linear-gradient(var(--pr),var(--pr)) no-repeat bottom/100% 0}
+.btn.d{background:var(--er) linear-gradient(#7f1d1d,#7f1d1d) no-repeat bottom/100% 0}
+.btn:active{background-size:100% 100%}
+.btn.g:active{color:var(--pt)}
+@media(hover:hover){.btn:hover{background-size:100% 100%}.btn.g:hover{color:var(--pt)}.fab:hover{transform:scale(1.07)}}
+.fab,.fab:hover,.fab:active{background:var(--pr);background-size:auto}
+.nav button{background:linear-gradient(var(--bd),var(--bd)) no-repeat bottom/100% 0;transition:background-size .25s}
+@media(hover:hover){.nav button:hover{background-size:100% 100%}}
+.nav button.a{background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 65%,#06b6d4))}
+footer{max-width:720px;margin:0 auto;padding:18px 18px calc(110px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mu)}
+footer a{color:var(--pr);font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
+.hr{display:inline-block;animation:hbt 1.3s infinite}
+@keyframes hbt{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.22)}}
+@media(prefers-reduced-motion:reduce){.hr{animation:none}}
+
+/* ---- Kenar menü ---- */
+.sb{position:fixed;top:0;bottom:0;left:0;width:min(290px,84vw);z-index:8;background:linear-gradient(180deg,#151b33,#0f1428);color:#aab4f0;padding:calc(22px + env(safe-area-inset-top)) 14px 16px;display:flex;flex-direction:column;border-radius:0 28px 28px 0;transform:translateX(-105%);transition:transform .45s cubic-bezier(.22,1,.36,1),width .3s;box-shadow:0 0 50px #0006;overflow:hidden}
+body.o .sb{transform:none}
+.sp{display:flex;align-items:center;gap:12px;padding:4px 6px 18px;cursor:pointer}
+.av{position:relative;flex:none;width:54px;height:54px;border-radius:50%;background:#fff;padding:7px;box-shadow:0 0 0 3px #3a4796}
+.av img{width:100%;height:100%;object-fit:contain;display:block}
+.dot{position:absolute;right:-1px;bottom:0;width:13px;height:13px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2.5px #151b33}
+.pn{flex:1;min-width:0}.pn b{display:block;color:#fff;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn small{color:#7886e8}
+.sb .ch{margin-left:auto;display:grid;color:#7886e8;transition:transform .25s}.sp:hover .ch{transform:translateX(3px)}
+.sl{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.sb button{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:0;border-radius:14px;background:linear-gradient(#ffffff14,#ffffff14) no-repeat bottom/100% 0;color:#aab4f0;font:inherit;font-size:.97rem;cursor:pointer;text-align:left;transition:background-size .28s ease,color .2s}
+@media(hover:hover){.sb button:hover{background-size:100% 100%;color:#fff}}
+.sb button:active{background-size:100% 100%}
+.sb button.a{background:#2a3260;color:#fff;font-weight:600}
+.sb button.a .si{color:#2dd4bf}
+.si{position:relative;display:grid;flex:none;transition:transform .25s}.sb button:hover .si{transform:scale(1.12)}
+.si em{position:absolute;top:-8px;right:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d11a1a;color:#fff;font:700 .68rem/17px Roboto,Arial,sans-serif;font-style:normal;text-align:center}
+.sn{flex:1;white-space:nowrap}
+.sf{margin-top:auto}.sf small{display:block;padding:12px 12px 0;color:#3f4a8c}
+.ov{z-index:7}
+/* ---- Alt menü ---- */
+.bb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;height:68px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-radius:28px;box-shadow:0 12px 32px #0000002e,0 0 0 1px var(--bd);z-index:5}
+.bub{position:absolute;top:0;left:0;width:20%;height:0;transform:translateX(calc(var(--i,0)*100%));transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s;pointer-events:none}
+.bub i{position:absolute;left:50%;top:-28px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--pr);box-shadow:0 0 0 7px var(--bg),0 10px 22px color-mix(in srgb,var(--pr) 45%,transparent)}
+.bb.none .bub{opacity:0}
+.bb button{position:relative;background:none;border:0;padding:0;color:var(--mu);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bb .ic{position:absolute;left:50%;top:22px;margin-left:-12px;display:block;transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .3s}
+.bb .lb{position:absolute;left:0;right:0;bottom:9px;font-size:.7rem;font-weight:700;color:var(--pr);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.bb button.a .ic{transform:translateY(-34px) scale(1.1);color:var(--pt)}
+.bb button.a .lb{opacity:1;transform:none}
+.bb button:active .ic{transform:scale(.82)}.bb button.a:active .ic{transform:translateY(-34px) scale(.92)}
+.fab{bottom:calc(100px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+/* ---- Giriş ekranı ---- */
+#lg{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px;background:linear-gradient(160deg,#07312f,#0f766e 55%,#125b7a);color:#fff;transition:opacity .5s,transform .65s cubic-bezier(.22,1,.36,1)}
+#lg.out{opacity:0;transform:translateY(-24px) scale(1.03);pointer-events:none}
+.bl{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;animation:fl 9s ease-in-out infinite}
+.b1{width:280px;height:280px;background:#2dd4bf;top:-80px;left:-80px}.b2{width:320px;height:320px;background:#38bdf8;bottom:-120px;right:-100px;animation-delay:-4s}
+@keyframes fl{50%{transform:translate(30px,40px) scale(1.15)}}
+#lgi{position:relative;width:min(380px,100%);text-align:center;margin:auto}
+#lgi>*{opacity:0;animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
+#lgi>:nth-child(2){animation-delay:.15s}#lgi>:nth-child(3){animation-delay:.25s}#lgi>:nth-child(4){animation-delay:.38s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes flt{50%{transform:translateY(-7px)}}
+#lgi>.lgl{width:136px;height:136px;margin:0 auto 22px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 9px #ffffff2e,0 24px 50px #0006;animation:rise .7s .05s both,flt 4s 1s ease-in-out infinite}
+#lgi>.lgl.sm{width:92px;height:92px;margin-bottom:16px}
+.lgl img{width:74%;height:74%;object-fit:contain}
+.eb{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#bff3ec;font-weight:600}
+.t{display:block;font-size:2.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0 30px}.t.s{font-size:1.9rem;margin-bottom:20px}
+.lgb,.lgf{display:grid;gap:12px;text-align:left}
+#lg .btn{width:100%;padding:15px;background:#fff linear-gradient(#bfeee7,#bfeee7) no-repeat bottom/100% 0;color:#0a4a45}
+#lg .btn.g{background:transparent linear-gradient(#fff,#fff) no-repeat bottom/100% 0;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffaa}
+@media(hover:hover){#lg .btn.g:hover{color:#0a4a45}}
+#lg .btn.g:active{color:#0a4a45}
+#lg input{background:#ffffff1f;color:#fff;border:1.5px solid #ffffff40;margin:0}#lg input::placeholder{color:#d4f6f1aa}#lg input:focus{border-color:#fff}
+.lk{background:none;border:0;color:#d4f6f1;font:inherit;text-decoration:underline;cursor:pointer;padding:8px;text-align:center}
+.hi{margin:0;text-align:center;color:#d4f6f1}.le{color:#fecaca;font-size:.9rem;min-height:1.2em;text-align:center}
+@media(min-width:900px){
+:root{--sw:272px}body.c{--sw:88px}
+body{padding-left:var(--sw);transition:padding-left .3s}
+.sb{transform:none;width:var(--sw)}
+body.c .sb .sn,body.c .sb .pn,body.c .sb .sp .ch,body.c .sb .sl .ch,body.c .sb .sf small{display:none}
+body.c .sb .sp,body.c .sb button{justify-content:center}
+.bb,.ov{display:none!important}
+.fab{bottom:24px}
+footer{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){#lgi>*,.bl,#lgi>.lgl{animation:none;opacity:1}.bub,.bb .ic,.bb .lb,.sb{transition:none}}
+@media print{.sb,.bb,#lg{display:none!important}body{padding-left:0!important}}
+
+/* Tüm arayüz Roboto */
+html,body,button,input,select,textarea,pre,summary,dialog{font-family:Roboto,Arial,Helvetica,sans-serif}
+
+/* ---- Saha, tespit, takvim ---- */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.seg button{border:0;border-radius:12px;padding:13px 4px;background:var(--bg);color:var(--tx);font-weight:600;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.seg button:active{transform:scale(.95)}
+.seg .u.on{background:#16a34a;color:#fff}.seg .e.on{background:#dc2626;color:#fff}.seg .n.on{background:#6b7280;color:#fff}
+.th{display:block;max-width:160px;border-radius:14px;margin-top:10px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+details{background:var(--card);border-radius:18px;box-shadow:var(--sh),0 0 0 1px var(--bd);padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}details ul{margin:8px 0 0;padding-left:20px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;z-index:40;display:none}
+body.pr main>*:not(.rp){display:none!important}
+
+/* ---- Tatlı renkler ---- */
+:root{--bg:#fbf5f0;--card:#fff;--tx:#2d2640;--mu:#85799b;--pr:#0b8a7f;--pt:#fff;--pd:#066b62;--bd:#efe6ee;--sh:0 2px 4px #7a5cff0d,0 10px 24px #ff8fab14;--ok:#0f7a55;--okb:#d8f6e9;--wa:#a8530a;--wab:#ffecd0;--er:#c2255c;--erb:#ffe0ea;--c1:#ff8fab;--c2:#ffc48c;--c3:#b8a1ff;--c4:#7ee0c3;--c5:#7cc8ff}
+:root[data-t=dark]{--bg:#16121f;--card:#221d30;--tx:#f3eeff;--mu:#a99fc4;--pr:#5eead4;--pt:#0b2a26;--pd:#99f6e4;--bd:#352e48;--sh:none;--ok:#86efc4;--okb:#12382a;--wa:#fcd34d;--wab:#3d3010;--er:#ff9db8;--erb:#4a1a2b}
+body{background:radial-gradient(520px 320px at 0% -40px,color-mix(in srgb,var(--c1) 38%,transparent),transparent) no-repeat,radial-gradient(520px 320px at 100% -20px,color-mix(in srgb,var(--c4) 38%,transparent),transparent) no-repeat,radial-gradient(640px 300px at 50% 0,color-mix(in srgb,var(--c3) 26%,transparent),transparent) no-repeat,var(--bg)}
+.brand2 b,.pg{background:linear-gradient(90deg,var(--pr),var(--c3) 55%,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c1);margin-right:8px;vertical-align:1px}
+h2:nth-of-type(3n+2)::before{background:var(--c4)}h2:nth-of-type(3n)::before{background:var(--c3)}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--c3) 9%,var(--card)))}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c1)}
+.card:nth-child(4n+2)::before{background:var(--c4)}.card:nth-child(4n+3)::before{background:var(--c3)}.card:nth-child(4n)::before{background:var(--c2)}
+.stat{background:linear-gradient(135deg,color-mix(in srgb,var(--c4) 28%,var(--card)),color-mix(in srgb,var(--c3) 28%,var(--card)))}
+.stat.er{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 38%,var(--card)),color-mix(in srgb,var(--c2) 34%,var(--card)))}
+.stat.wa{background:linear-gradient(135deg,color-mix(in srgb,var(--c2) 40%,var(--card)),color-mix(in srgb,var(--c1) 26%,var(--card)))}
+.btn.d{background:#e11d48 linear-gradient(#9f1239,#9f1239) no-repeat bottom/100% 0;color:#fff}
+.fab,.fab:hover,.fab:active{background:linear-gradient(135deg,var(--c1),var(--c3));color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--c1) 55%,transparent)}
+input:not([type=checkbox]),select,textarea{background:color-mix(in srgb,var(--c3) 8%,var(--card));border-color:var(--bd)}
+input:focus,select:focus,textarea:focus{border-color:var(--pr)}
+.seg button{background:color-mix(in srgb,var(--c3) 14%,var(--card))}
+.seg .u.on{background:#34c38f}.seg .e.on{background:#ff6b8b}.seg .n.on{background:#a9a4c9}
+details{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--c4) 12%,var(--card)))}
+.sb{background:linear-gradient(185deg,#4a2f8f 0%,#2b3a8f 52%,#0e6a73 100%);color:#efe8ff}
+.av{box-shadow:0 0 0 3px #ff9fc0}.dot{box-shadow:0 0 0 2.5px #3b3190}
+.pn small,.sb .ch{color:#d3c6ff}
+.sb button{background:linear-gradient(#ffffff26,#ffffff26) no-repeat bottom/100% 0;color:#efe8ff}
+.sb button.a{background:#ffffff2e;color:#fff}.sb button.a .si{color:#ffd6a5}
+.si em{background:#ff5d8f}.sf small{color:#b7a7ee}
+.bub i{background:linear-gradient(135deg,var(--c1),var(--c3));box-shadow:0 0 0 7px var(--bg),0 10px 22px color-mix(in srgb,var(--c1) 55%,transparent)}
+.bb{box-shadow:0 12px 32px color-mix(in srgb,var(--c3) 38%,transparent),0 0 0 1px var(--bd)}
+.bb .lb{color:var(--er)}.bb button.a .ic{color:#fff}
+#lg{background:linear-gradient(155deg,#0f766e,#5b4bdb 55%,#e0579e)}
+.b1{background:#ffb3c7}.b2{background:#7cc8ff}
+#lg .btn{background:#fff linear-gradient(#ffd6e4,#ffd6e4) no-repeat bottom/100% 0;color:#4a2f8f}
+#lg .btn.g{background:transparent linear-gradient(#fff,#fff) no-repeat bottom/100% 0;color:#fff}
+@media(hover:hover){#lg .btn.g:hover{color:#4a2f8f}}#lg .btn.g:active{color:#4a2f8f}
+
+/* ---- Alt menü: daha kompakt (genişlik aynı) ---- */
+@media(max-width:899px){
+.bb{height:56px;border-radius:24px;bottom:calc(10px + env(safe-area-inset-bottom))}
+.bub i{top:-23px;width:46px;height:46px;margin-left:-23px;box-shadow:0 0 0 6px var(--bg),0 8px 18px color-mix(in srgb,var(--c1) 55%,transparent)}
+.bb .ic{top:17px;margin-left:-11px}.bb .ic svg{width:22px;height:22px;display:block}
+.bb .lb{bottom:5px;font-size:.66rem}
+.bb button.a .ic{transform:translateY(-28px) scale(1.08)}
+.bb button.a:active .ic{transform:translateY(-28px) scale(.92)}
+.fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+
+/* Geniş ekran: kenar menü üst çubukla bitişik */
+@media(min-width:900px){.sb{border-radius:0}}
+
+/* ---- Alt menü: çentikli (notch) çubuk, baloncuk çentiğe oturur ---- */
+.bb{background:none;box-shadow:none;border-radius:0}
+.bk{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 10px 16px color-mix(in srgb,var(--c3) 40%,transparent)) drop-shadow(0 0 1px var(--bd))}
+.bg{position:absolute;inset:0;border-radius:24px;background:var(--card);
+-webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='31' viewBox='0 0 96 31'%3E%3Cpath d='M0 0C20 0 22 31 48 31C74 31 76 0 96 0Z'/%3E%3C/svg%3E");mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='31' viewBox='0 0 96 31'%3E%3Cpath d='M0 0C20 0 22 31 48 31C74 31 76 0 96 0Z'/%3E%3C/svg%3E");
+-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+-webkit-mask-size:100% 100%,var(--nw,96px) 31px;mask-size:100% 100%,var(--nw,96px) 31px;
+-webkit-mask-position:0 0,var(--nx,0px) 0;mask-position:0 0,var(--nx,0px) 0;
+-webkit-mask-composite:source-out;mask-composite:subtract;
+transition:-webkit-mask-position .55s cubic-bezier(.34,1.56,.64,1),mask-position .55s cubic-bezier(.34,1.56,.64,1),-webkit-mask-size .35s,mask-size .35s}
+.bb.none{--nw:0px}
+.bub i{top:-21px;box-shadow:0 8px 18px color-mix(in srgb,var(--c1) 55%,transparent)}
+.bb button.a .ic{transform:translateY(-26px) scale(1.08)}
+.bb button.a:active .ic{transform:translateY(-26px) scale(.92)}
+@media(prefers-reduced-motion:reduce){.bg{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<button class="ib hb" id="hb" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
+<div class="brand2"><small>Zonguldak İl Müftülüğü</small><b>İSG Paneli</b></div>
+<button class="ib" id="th" aria-label="Koyu / açık mod">◐</button>
+</header>
+<nav class="sb" id="nav" aria-label="Ana menü"></nav>
+<div class="ov" id="ov"></div>
+<main id="v"></main>
+<footer class="np"><span>© 2026</span><span><a href="https://www.suleymancetin.com.tr" target="_blank" rel="noopener">Süleyman Çetin</a> tarafından <span class="hr" aria-label="kalp">❤️</span> ile tasarlanmıştır.</span></footer>
+<nav class="bb" id="bb" aria-label="Alt menü"></nav>
+<button class="btn fab" id="fab" aria-label="Yeni ekle">+</button>
+<dialog id="dlg"></dialog>
+<div class="toast" id="ts"></div>
+<section id="lg" aria-label="Giriş"><i class="bl b1"></i><i class="bl b2"></i><div id="lgi"></div></section>
+<script>
+const $=s=>document.querySelector(s),K='isg2';
+let S={b:[],g:[],r:[],rk:{},mem:{ku:[],rd:[]},pm:{},tp:[],c:{},s:{iv:'',vk:''}},V='home',FK='Tümü',ip=null,YR=new Date().getFullYear();
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}S.mem=S.mem||{ku:[],rd:[]};S.pm=S.pm||{};S.tp=S.tp||[];S.c=S.c||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Veri kaydedilemedi. Tarayıcı depolaması kapalı olabilir.')}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>d?new Date(d).toLocaleDateString('tr-TR'):'—';
+const BT=['Müftülük binası','Cami',"Kur'an kursu (4-6 yaş)",'Hafızlık yurdu'];
+const KINDS=['Eğitim','Tatbikat','Periyodik kontrol','Toplantı','Belge','Saha ziyareti'],PK=['Eğitim'];
+const BASE=['Temel İSG eğitimi','Yangın eğitimi'];
+const DEF={'İdari personel':[...BASE],'Teknik ve yardımcı hizmetler':[...BASE,'İlkyardım eğitimi'],'Cami, kurs ve yurt görevlileri':[...BASE,'İlkyardım eğitimi'],'Yemekhane personeli':[...BASE,'Hijyen eğitimi']};
+const ALLREQ=['Temel İSG eğitimi','Yangın eğitimi','İlkyardım eğitimi','Hijyen eğitimi','Kimyasal güvenliği eğitimi','Defansif sürüş eğitimi'];
+const reqs=g=>(g.req||DEF[g.g]||BASE).filter(t=>ALLREQ.includes(t));
+const KT='İSG Kurulu üyeleri eğitimi',KURUL='İSG Kurulu toplantısı',DOCB=['Yangın söndürücü kontrolü','Yangın / tahliye tatbikatı','Risk değerlendirmesi raporu','Acil durum planı'],DOCG=['Yıllık çalışma planı','Yıllık değerlendirme raporu'];
+const TPL=[['Temel İSG eğitimi','Eğitim',36],['Yangın eğitimi','Eğitim',12],['İlkyardım eğitimi','Eğitim',36],['Hijyen eğitimi','Eğitim',12],['Kimyasal güvenliği eğitimi','Eğitim',12],['Defansif sürüş eğitimi','Eğitim',12],['İSG Kurulu üyeleri eğitimi','Eğitim',0],['Çalışan temsilcisi / destek elemanı eğitimi','Eğitim',0],['İşe başlama eğitimi','Eğitim',0],['Yangın / tahliye tatbikatı','Tatbikat',12],['Deprem tatbikatı','Tatbikat',12],['Yangın söndürücü kontrolü','Periyodik kontrol',12],['Elektrik tesisatı / topraklama','Periyodik kontrol',12],['Paratoner','Periyodik kontrol',12],['Kazan / kalorifer / doğalgaz','Periyodik kontrol',12],['Asansör','Periyodik kontrol',12],['Yangın algılama sistemi','Periyodik kontrol',12],[KURUL,'Toplantı',3],['Diğer toplantı','Toplantı',0],['Yıllık çalışma planı','Belge',12],['Yıllık değerlendirme raporu','Belge',12],['Risk değerlendirmesi raporu','Belge',72],['Acil durum planı','Belge',72],['Murakıp kontrolü','Saha ziyareti',3],['Saha ziyareti','Saha ziyareti',6]].map(x=>({t:x[0],k:x[1],m:x[2]}));
+const CL={ortak:['Acil çıkış kapıları açık, kilitsiz ve işaretli','Kaçış yolları ve merdivenlerde engel yok','Söndürücüler yerinde, dolu, kontrol tarihi geçerli','Yangın algılama / yangın dolabı çalışır durumda','Acil aydınlatma ve yönlendirme levhaları var','Elektrik panosu kapalı ve düzenli, kaçak akım rölesi ve topraklama var','Uzatma kablosu / çoklu priz yüklenmesi ve hasarlı kablo yok','Isıtma cihazı, soba veya kazan güvenli, CO riski kontrol altında','Zemin kaymaz, merdivenlerde korkuluk ve tutamak var','İlkyardım dolabı tam ve tarihleri geçerli','Acil durum planı ve toplanma alanı panoda asılı','Depo ve istif düzeni, yangın yükü makul','Temizlik kimyasalları etiketli ve kilitli saklanıyor','Risk değerlendirmesi ve eğitim kayıtları mevcut'],
+'Müftülük binası':['Ofis ergonomisi: ekran, koltuk, masa düzeni','Arşiv rafları duvara sabit, devrilme riski yok','Arşiv ve depoda yangın yükü kontrol altında','Jeneratör ve elektrik odası düzenli, yetkisiz giriş yok','Asansör periyodik kontrol etiketi geçerli','Ziyaretçi girişi ve bina güvenliği düzenli','Klima ve havalandırma bakımı yapılmış','Servis aracı: bakım, ilkyardım seti, yangın tüpü','Çay ocağı: elektrikli cihaz, sıcak su güvenliği','Dolap ve cihazlar deprem için sabitlenmiş'],
+'Cami':['Şadırvan ve abdest alanı zemini kaymaz','Ayakkabılık ve giriş düzeni güvenli','Cuma ve bayram kalabalığı için çıkış kapıları yeterli ve rahat açılıyor','Minare ve çatı erişimi korumalı (kapı, korkuluk, aydınlatma)','Yüksekte çalışma ekipmanı (emniyet kemeri vb.) mevcut','Ses sistemi kabloları ve panosu güvenli','Isıtma sistemi ve baca kontrol edilmiş','Halı kaldırma ve taşıma güvenli yapılıyor','Yaşlı ve engelli erişimi var (rampa, tutamak)','Mum, buhur ve tütsü kullanımı güvenli','Mahfil merdiveni ve korkuluğu sağlam','Paratoner kontrolü yapılmış'],
+"Kur'an kursu (4-6 yaş)":['Prizler çocuk korumalı','Keskin köşeler ve camlar korumalı','Pencere ve balkonlar kilitli, korkuluklu','Kapılarda parmak sıkışma önleyici var','Merdivende çocuk korkuluğu ve kaymaz zemin var','İlaç ve temizlik malzemeleri çocuk erişiminde değil','Isıtıcı ve sıcak yüzeyler korumalı','Tuvalet ve lavabo hijyenik, çocuk boyuna uygun','Giriş-çıkış ve çocuk teslim kontrolü düzenli','Tahliye planı küçük çocuğa uygun, sınıf başı sorumlu belli','Küçük parça ve boğulma riski olan oyuncak yok','İlkyardım eğitimi almış personel var','Mutfak varsa gıda hijyeni sağlanıyor'],
+'Hafızlık yurdu':['Yatakhanede duman dedektörü çalışıyor','Gece kaçış yolları açık, kapılar kilitli değil','Ranza korkuluk ve merdivenleri sağlam','Gece nöbetçisi ve acil durum telefonları belli','Yatakhane kapasitesi ve havalandırması uygun','Elektrikli ısıtıcı, şarj ve çoklu priz kullanımı kontrol altında','Mutfak: doğalgaz/LPG, davlumbaz yağ birikimi, yangın battaniyesi','Gıda hijyeni, personel sağlık raporu ve portör muayenesi','Çamaşırhane makine ve kablo güvenliği','Banyo zemini kaymaz, sıcak su haşlanma riski yok','Giriş-çıkış denetimi ve kamera sistemi var','Bulaşıcı hastalık için revir / ayrı yatma düzeni var']};
+const cle=r=>{const e=Object.keys(r.cl||{}).filter(k=>r.cl[k]=='e');return e.length?`<small style="color:var(--er)">Eksik: ${esc(e.join('; '))}</small>`:''};
+const addM=(d,m)=>{if(!m)return null;const x=new Date(d);x.setMonth(x.getMonth()+ +m);return x.toISOString().slice(0,10)};
+const st=n=>{if(!n)return'ok';const d=(new Date(n)-new Date(today()))/864e5;return d<0?'er':d<=60?'wa':'ok'};
+const chip=(s,t)=>`<span class="chip ${s}">${esc(t)}</span>`;
+const bn=id=>(S.b.find(b=>b.id==id)||{}).n||'';
+const gn=id=>{const g=S.g.find(x=>x.id==id);return g?g.g+(g.b?' – '+bn(g.b):''):'(silinmiş grup)'};
+function items(){const m={};S.r.forEach(r=>{(r.gg&&r.gg.length?r.gg:[null]).forEach(g=>{const key=r.t+'|'+(g||r.b||'');if(!m[key]||m[key].d<r.d)m[key]={t:r.t,k:r.k,b:r.b,g,d:r.d,n:addM(r.d,r.m)}})});return Object.values(m)}
+/* ---- Şablonlar ---- */
+const MUR=['Yangın söndürücü yerinde, plombalı, göstergesi yeşilde, tarihi geçerli','Söndürücüye erişim engelsiz','Acil çıkış kapıları açık ve işaretli','Elektrik panosu kapalı, açık kablo yok','Isıtıcı / soba güvenli, CO riski yok','Abdest alanı zemini kaymaz','Minare ve çatı kapısı kilitli'];
+const RK={'Müftülük binası':['Elektrik tesisatı ve panolar','Yangın (arşiv, kâğıt yükü)','Kayma, düşme, merdiven','Ergonomi / ekranlı çalışma','Arşiv rafı devrilmesi','Deprem (devrilen dolap ve eşya)','Acil çıkışların kapalı veya kilitli olması','Servis aracı / trafik','Çay ocağı: sıcak su, elektrikli cihaz','Ziyaretçi kaynaklı şiddet'],
+'Cami':['Abdest alanında kayma','Elektrik: pano, ses sistemi, kablo','Yangın (halı, ısıtıcı, tütsü)','Isıtma / CO zehirlenmesi','Minare ve çatıda yüksekten düşme','Kalabalıkta panik (Cuma, bayram)','Halı kaldırma-taşıma (kas-iskelet)','Temizlik kimyasalları','Yaşlı ve engelli erişimi','Deprem / düşen yapı elemanları'],
+"Kur'an kursu (4-6 yaş)":['Prizden elektrik çarpması','Pencere / balkondan düşme','Merdivende düşme','Keskin köşe, cam kırılması','Kimyasal ve ilaca erişim','Sıcak yüzey / ısıtıcı yanığı','Yangın ve çocukla tahliye','Boğulma / yutma (küçük parça)','Bulaşıcı hastalık / hijyen','Yetkisiz giriş / çocuk kaybı'],
+'Hafızlık yurdu':['Yatakhane yangını (gece)','Ranzadan düşme','Mutfak: gaz, yangın, yanık','Elektrik: ısıtıcı, çoklu priz','Banyoda kayma, sıcak su','Bulaşıcı hastalık / hijyen','Kaçış yollarının kilitli olması','Gıda hijyeni','Çamaşırhane makineleri','Gece denetimi / istismar riski']};
+const AEX={'Müftülük binası':['Arşiv ve evrak yangını','Ziyaretçi kaynaklı güvenlik olayı'],'Cami':['Cuma, bayram ve teravihte kalabalıkta panik','Minare ve çatıda düşme','Isıtıcı, mum ve tütsü kaynaklı yangın','Kadınlar mahfili ve yaşlıların tahliyesi'],"Kur'an kursu (4-6 yaş)":['Küçük çocukların tahliyesi (sınıf öğreticisi sorumlu)','Çocuk teslimi ve kayıp çocuk'],'Hafızlık yurdu':['Gece yatakhane tahliyesi','Mutfak gazı ve yangın']};
+const EP=[['Temel İSG eğitimi','Tüm çalışanlar','Online (asenkron) veya yüz yüze, 8 ders saati','I. çeyrek'],['Yangın eğitimi','Tüm çalışanlar','Online (asenkron)','II. çeyrek'],['İSG Kurulu üyeleri ve yedekleri eğitimi','Kurul üyeleri ve yedekleri','İSG uzmanı veya kamu eğitim birimi','I. çeyrek'],['Çalışan temsilcisi / destek elemanı eğitimi','Görevlendirilenler','Görev konularında','I. çeyrek'],['İlkyardım eğitimi','Güvenlik, yurt ve kurs görevlileri','Belgeli eğitici','II. çeyrek'],['Hijyen eğitimi','Çaycı, yemekhane','Online','II. çeyrek'],['Kimyasal güvenliği eğitimi','Temizlik personeli','Online','IV. çeyrek'],['Defansif sürüş eğitimi','Şoförler','Online','IV. çeyrek'],['Acil durum ve tatbikat bilgilendirmesi','Cami ve kurs görevlileri','Mutat toplantıda','IV. çeyrek'],['İşe başlama eğitimi (yeni personel)','Yeni başlayanlar','Yüz yüze, en az 2 saat, işe başlamadan önce','İşe başlarken']];
+let DK='',DB='',WR=null,WK='';
+function vD(){const bl=(k,t)=>`<div class="card" onclick="openD('${k}','cami')"><div><b>${t}</b><small>Cami (ortak şablon)</small></div></div>`+S.b.map(b=>`<div class="card" onclick="openD('${k}','${b.id}')"><div><b>${t}</b><small>${esc(b.n)} · ${esc(b.t)}</small></div></div>`).join('');
+const cd=(k,t)=>`<div class="card" onclick="openD('${k}')"><b>${t}</b></div>`;
+return `<h2>Kurul</h2>`+cd('ku','Kuruluş ve üye listesi')+cd('it','İlk toplantı tutanağı')+cd('tt','Toplantı tutanağı (boş)')+cd('kt','Katılım tutanağı (boş)')+`<h2>Yıllık</h2>`+cd('cp','Çalışma planı')+cd('ep','Eğitim planı')+cd('tp','Tatbikat planı')+`<h2>Risk değerlendirmesi</h2>`+bl('rk','Risk değerlendirmesi')+`<h2>Acil durum planı</h2>`+bl('ad','Acil durum planı')+`<h2>Camiler</h2>`+cd('ct','Müftülük talimat yazısı')+cd('mf','Murakıp kontrol formu')}
+function openD(k,id){DK=k;DB=id||'';go('doc')}
+function docT(){const bb=DB=='cami'?{n:'……',t:'Cami'}:S.b.find(x=>x.id==DB)||{},iv=S.s.iv||'……',vk=S.s.vk||'……',y=new Date().getFullYear();
+const H=t=>`${t}\nİşveren: ${iv}  |  İşveren vekili: ${vk}\nHazırlayan (İSG uzmanı): ……\nTarih: ${fmt(today())}\n\n`,N='\n\nNot: Örnek şablondur; birime göre tamamlayın, güncel mevzuata göre kontrol edin.';
+const ML=k=>S.mem[k].length?S.mem[k].map((m,i)=>`${i+1}. ${m.n} – ${m.r}`).join('\n'):'1. ……\n2. ……\n3. ……',P=pm(PY);
+if(DK=='kt'){const r=S.r.find(x=>x.id==DB)||{},bb=S.b.find(x=>x.id==r.b)||{},ttl=r.k=='Tatbikat'?'TATBİKAT':r.k=='Toplantı'?'TOPLANTI':'EĞİTİM';
+const ids=(r.mm&&r.mm.length)?r.mm:(r.t==KURUL?S.mem.ku.map(m=>m.id):[]),ppl=ids.map(id=>S.mem.ku.find(m=>m.id==id)).filter(Boolean),n=Math.max(ppl.length,+r.q||0,10);
+let rows='';for(let i=0;i<n;i++){const p=ppl[i];rows+=`${i+1}. ${p?p.n+' ('+p.r+')':'……………………………'}   İmza: ………\n`}
+return `${ttl} KATILIM TUTANAĞI\n\nKonu: ${r.t||'……'}\nYer: ${bb.n||'……'}\nTarih: ${r.d?fmt(r.d):'……'}     Süre: …… ders saati\nYöntem: [ ] Yüz yüze   [ ] Uzaktan   [ ] Karma\nEğitimi veren (ad soyad / unvan): ……\nKonu başlıkları: ${r.o||'……'}\n${r.gg&&r.gg.length?'Katılan gruplar: '+r.gg.map(gn).join(', ')+'\n':''}\nKATILIMCILAR\n${rows}\nEğitimi veren: ……   İmza: ……\nİşveren / vekili: ${vk}   İmza: ……\n\nNot: Bu tutanak İSG dosyasında saklanır; eğitim belgeleri çalışanın özlük dosyasında bulunur.`}
+if(DK=='gb'){const [yy,qq]=DB.split('-').map(Number),k=pm(yy).ks[qq]||{};
+return H('İSG KURULU TOPLANTI GÜNDEM BİLDİRİMİ')+`Toplantı: ${yy}-${qq+1} (${QL[qq]})
+Toplantı tarihi / saati / yeri: ${k.dt?fmt(k.dt):'……'} / …… / ……
+Bildirim son tarihi: ${k.dt?fmt(dm2(k.dt)):'toplantıdan en az 48 saat önce'}
+
+Sayın Kurul Üyesi,
+Aşağıdaki gündemle toplanacak İSG Kurulu toplantısına katılımınızı rica ederim.
+
+Dağıtım (kurul üyeleri):
+${ML('ku')}
+
+GÜNDEM
+1. Açılış ve yoklama
+2. Önceki toplantı kararlarının takibi
+3. Saha gözetimi tespitleri: ${S.tp.length} kayıt, ${S.tp.filter(r=>r.st!='g').length} tanesi idarede bekliyor
+4. Eğitim, tatbikat ve periyodik kontrol durumu
+5. Risk değerlendirmesi ve acil durum planı çalışmaları
+6. Cami ve kurslara ilişkin hususlar
+7. Dilek ve temenniler
+
+Bildirim tarihi: ……   Tebliğ eden: ……`+N}
+if(DK=='ku')return H('İSG KURULU KURULUŞ VE ÜYE LİSTESİ')+'Üyeler:\n'+ML('ku')+'\n\nToplantı sıklığı: Kurul kararıyla 3 ayda bir (yılda 4 toplantı).\nToplantı planı: '+P.ks.map((k,i)=>PY+'-'+(i+1)+' ('+MN[k.mo-1]+')').join(', ')+N;
+if(DK=='it')return H('İSG KURULU İLK TOPLANTI TUTANAĞI (TASLAK)')+'Toplantı tarihi / yeri: ……\nKatılanlar:\n'+ML('ku')+`
+
+GÜNDEM
+1. Kurulun kurulması ve üyelerin belirlenmesi
+2. Kurulun çalışma usul ve esaslarının görüşülmesi
+3. Toplantı sıklığının belirlenmesi
+4. Yıllık çalışma planı ve eğitim planının görüşülmesi
+5. Tatbikat planının görüşülmesi
+6. Müftülük ve Kur'an kursları için risk değerlendirme ekibinin belirlenmesi
+7. Camiler için risk değerlendirmesi, acil durum planı ve murakıp kontrolü uygulaması
+8. Dilek ve temenniler
+
+KARARLAR
+1. Kurul üyeleri yukarıdaki şekilde belirlenmiştir.
+2. Kurulun 3 ayda bir (yılda 4 kez) toplanmasına karar verilmiştir.
+3. Toplantı gündeminin toplantıdan en az 48 saat önce üyelere bildirilmesine karar verilmiştir.
+4. ……
+
+İmzalar: ……`+N;
+if(DK=='tt')return H('İSG KURULU TOPLANTI TUTANAĞI')+`Toplantı no / tarihi / yeri: ……
+Katılanlar:
+${ML('ku')}
+
+Önceki kararların takibi: ……
+
+GÜNDEM
+1. ……
+2. ……
+3. ……
+
+ALINAN KARARLAR (karar – sorumlu – termin)
+1. ……
+2. ……
+
+Sonraki toplantı tarihi: ……
+İmzalar: ……`;
+if(DK=='tp'){const M=(x=>x.length?x:[1])(P.ms.map((s,i)=>s=='n'?0:i+1).filter(Boolean)),n=M.length;return H(PY+' YILLIK TATBİKAT PLANI')+'Birim | Tatbikat | Ay | Sorumlu\n'+(S.b.map((b,i)=>`${b.n} | Yangın / tahliye | ${MN[M[i%n]-1]} | ……\n${b.n} | Deprem | ${MN[M[(i+3)%n]-1]} | ……`).join('\n')||'(Önce yapı ekleyin)')+'\n\nTatbikat sonrası değerlendirme tutanağı kayıtlara eklenir.'+N}
+if(DK=='ct')return H('CAMİ GÖREVLİLERİNE İSG YAZISI (TASLAK)')+`Konu: Camilerde iş sağlığı ve güvenliği önlemleri
+İlgi: 6331 sayılı İş Sağlığı ve Güvenliği Kanunu
+
+Müftülüğümüze bağlı camilerde:
+1. Ekteki risk değerlendirmesi ve acil durum planı doldurulup cami ilan panosuna asılacaktır.
+2. Yangın söndürücüler yerinde, erişilebilir ve kontrol tarihi geçerli olacak; acil çıkışlar açık tutulacaktır.
+3. Murakıplar cami ziyaretlerinde ekteki kontrol formunu dolduracak, eksikleri Personel İşleri Şube Müdürlüğüne bildirecektir.
+4. Elektrik, ısıtma, abdest alanı ve minare güvenliğine ilişkin eksikler gecikmeden bildirilecektir.
+
+Müftü: ……`;
+if(DK=='cp')return H(PY+' YILLIK ÇALIŞMA PLANI')+ypl().join('\n')+N;
+if(DK=='ep')return H(PY+' YILLIK EĞİTİM PLANI')+'Konu | Hedef grup | Yöntem | Dönem\n'+EP.concat([['Canlı güvenlik kültürü anlatımı (isteğe bağlı)','Müftülük personeli','30-40 dk canlı, yılda 1',P.live?MN[P.live-1]:'—']]).map(x=>x.join(' | ')).join('\n')+'\n\nEğitim katılım tutanakları İSG dosyasında saklanır; eğitim belgeleri çalışanın özlük dosyasında bulunur. Uzaktan eğitimde giriş-çıkış, tamamlama ve sınav kayıtları da dosyalanır.'+N;
+if(DK=='mf')return H('CAMİ İSG KONTROL FORMU (MURAKIP)')+'Cami: ……   Kontrol tarihi: ……   Murakıp: ……\n\n'+MUR.map((t,i)=>`${i+1}. ${t}\n   [ ] Uygun   [ ] Eksik\n`).join('')+'\nEksikler / notlar: ……\n\nEksikler İSG uzmanına bildirilir.\nİmza: ……';
+const ex=(AEX[bb.t]||[]).map(x=>'• '+x).join('\n');
+return H(`ACİL DURUM PLANI – ${bb.n||'……'} (${bb.t||''})`)+`1. AMAÇ VE KAPSAM
+Bu plan; ${bb.n||'birim'} biriminde olası acil durumlarda can ve mal kaybını en aza indirmek için hazırlanmıştır. Tüm çalışanları ve birimi kullananları kapsar.
+
+2. BİRİM BİLGİLERİ
+Adres: ……
+Çalışan sayısı: ……   Günlük ortalama ziyaretçi / cemaat: ……
+Toplanma alanı: ……
+
+3. ACİL DURUMLAR
+• Yangın
+• Deprem
+• Gaz kaçağı / CO zehirlenmesi
+• Elektrik çarpması
+${ex}
+
+4. ACİL DURUM EKİPLERİ (ad soyad – telefon)
+Söndürme: ……
+Kurtarma: ……
+Koruma: ……
+İlkyardım: ……
+
+5. ACİL NUMARALAR
+112 Acil Çağrı | 110 İtfaiye | 114 Zehir Danışma | 187 Doğalgaz Acil
+Müftü / İşveren vekili: ……
+
+6. YANGIN
+Alarmı ver, 110'u ara. Eğitimli kişi tüple müdahale eder; yangın yayılırsa müdahaleyi bırak. Kapıları kapat, asansörü kullanma, herkesi çıkışa yönlendir.
+
+7. DEPREM
+Çök-kapan-tutun. Sarsıntı bitince gaz ve elektriği kapat, merdivenle tahliye et.
+
+8. TAHLİYE
+En yakın çıkışı kullan, yaşlı ve çocuklara yardım et, toplanma alanında sayım yap. Tahliye bitmeden binaya dönme.
+
+9. TATBİKAT VE GÖZDEN GEÇİRME
+Yılda en az bir tatbikat yapılır; plan olay veya değişiklik sonrası güncellenir.
+
+İşveren: ……   İSG uzmanı: ……`+N}
+function vDoc(){if(DK=='rk')return vRK();return `<div class="np row" style="margin:0 0 8px"><button class="btn g" onclick="go('d')">← Geri</button><button class="btn" onclick="cpy()">Kopyala</button><button class="btn" onclick="print()">Yazdır / PDF</button></div><div class="card c"><pre>${esc(docT())}</pre></div>`}
+function cpy(){(navigator.clipboard?navigator.clipboard.writeText(docT()):Promise.reject()).then(()=>alert('Kopyalandı'),()=>alert('Kopyalanamadı'))}
+function vRK(){const b=DB=='cami'?{id:'cami',n:'Cami (ortak şablon)',t:'Cami'}:S.b.find(x=>x.id==DB);if(!b)return empty('Yapı bulunamadı.');S.rk=S.rk||{};
+if(WK!=DB){WR=JSON.parse(JSON.stringify(S.rk[DB]||(RK[b.t]||[]).map(h=>({h,o:0,s:0,p:''}))));WK=DB}
+const sel=(i,k)=>`<select onchange="WR[${i}].${k}=+this.value;render()">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${WR[i][k]==n?'selected':''}>${n||'—'}</option>`).join('')}</select>`;
+return `<div class="np row" style="margin:0 0 8px"><button class="btn g" onclick="WK='';go('d')">← Geri</button><button class="btn" onclick="saveRK()">Kaydet</button><button class="btn" onclick="print()">Yazdır / PDF</button></div><h2>${esc(b.n)} · Skor = Olasılık × Şiddet (1-5)</h2><p class="who">Risk değerlendirme ekibi: ${esc(S.mem.rd.map(m=>m.n).join(', ')||'……')}</p>`+
+WR.map((r,i)=>{const sc=r.o*r.s;return `<div class="card c"><b>${esc(r.h)}</b> ${sc?(sc>=13?chip('er','Yüksek '+sc):sc>=7?chip('wa','Orta '+sc):chip('ok','Düşük '+sc)):''}<div class="grid"><label>Olasılık${sel(i,'o')}</label><label>Şiddet${sel(i,'s')}</label></div><label>Önlem<input value="${esc(r.p)}" oninput="WR[${i}].p=this.value"></label></div>`}).join('')+`<button class="btn g np" onclick="addRK()">+ Tehlike ekle</button>`}
+function addRK(){const h=prompt('Tehlike');if(h){WR.push({h:h.trim(),o:0,s:0,p:''});render()}}
+function saveRK(){S.rk=S.rk||{};S.rk[DB]=JSON.parse(JSON.stringify(WR));const hi=WR.filter(r=>r.o*r.s>=13).length;S.r=S.r.filter(r=>!(r.rk&&r.b==DB));if(DB!='cami')S.r.push({id:uid(),k:'Belge',t:'Risk değerlendirmesi raporu',b:DB,d:today(),m:72,gg:[],q:'',o:`${WR.length} tehlike, ${hi} yüksek risk`,rk:1});save();alert('Kaydedildi')}
+/* ---- Kurul ve toplantı planı ---- */
+const MN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let PY=new Date().getFullYear()+(new Date().getMonth()>=9?1:0);
+const pm=y=>{const p=S.pm[y]||(S.pm[y]={});if(!p.ms)p.ms=Array(12).fill('p');if(!p.ks)p.ks=[1,4,7,10].map(m=>({mo:m,s:'p'}));p.live=p.live||0;return p};
+const ROL={ku:['Başkan (İşveren vekili)','İSG uzmanı','İşyeri hekimi','Çalışan temsilcisi','Personel / insan kaynakları','İdari ve mali işler','Diğer'],rd:['İşveren vekili','İSG uzmanı','İşyeri hekimi','Çalışan temsilcisi','Destek elemanı','Bilgi sahibi çalışan']};
+const mtc=id=>{const r=S.r.filter(x=>x.t==KT&&(x.mm||[]).includes(id)).sort((a,b)=>a.d<b.d?1:-1)[0];return r?chip('ok','Eğitim '+fmt(r.d)):chip('er','Eğitim yok')};
+function mem(k,t){return `<h2>${t}</h2>`+S.mem[k].map(m=>`<div class="card" onclick="openM('${k}','${m.id}')"><div><b>${esc(m.n)}</b><small>${esc(m.r)}</small></div>${k=='ku'?mtc(m.id):''}</div>`).join('')+`<button class="btn g s" onclick="openM('${k}','')">+ Üye ekle</button>`+(k=='ku'?` <button class="btn s" onclick="openR('','${KT}')">Kurul eğitimi kaydı</button>`:'')}
+function openM(k,id){const m=S.mem[k].find(x=>x.id==id)||{n:'',r:ROL[k][0]};dlg(`<h3>${id?'Üye':'Yeni üye'}</h3><label>Ad soyad<input id="mn" value="${esc(m.n)}"></label><label>Görev<select id="mr">${opt(ROL[k],m.r)}</select></label><div class="row"><button class="btn" onclick="saveM('${k}','${id}')">Kaydet</button>${id?`<button class="btn d" onclick="delM('${k}','${id}')">Sil</button>`:''}${cl}</div>`)}
+function saveM(k,id){const n=$('#mn').value.trim();if(!n)return $('#mn').focus();const o={n,r:$('#mr').value};if(id)Object.assign(S.mem[k].find(x=>x.id==id),o);else S.mem[k].push({id:uid(),...o});save();$('#dlg').close();render()}
+function delM(k,id){S.mem[k]=S.mem[k].filter(x=>x.id!=id);save();$('#dlg').close();render()}
+const dm2=d=>new Date(new Date(d)-2*864e5).toISOString().slice(0,10);
+const QL=['Ocak–Şubat–Mart','Nisan–Mayıs–Haziran','Temmuz–Ağustos–Eylül','Ekim–Kasım–Aralık'],SO=[['p','Planlı'],['y','Yapıldı'],['n','Yapılmadı']];
+const ssel=(v,f)=>`<select style="width:auto;margin:0" onchange="${f}">${SO.map(o=>`<option value="${o[0]}" ${v==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+function vKu(){const p=pm(PY),c=a=>p.ms.filter(x=>x==a).length;
+return qrep()+mem('ku','İSG Kurulu üyeleri')+mem('rd','Risk değerlendirme ekibi (müftülük ve kurslar)')+
+`<h2>Toplantı planı</h2><div class="fl">${[PY-1,PY,PY+1].map(y=>`<button class="btn s ${y==PY?'':'g'}" onclick="PY=${y};render()">${y}</button>`).join('')}</div>`+
+`<h2>İSG Kurulu (3 ayda bir)</h2>`+p.ks.map((k,q)=>`<div class="card" style="flex-wrap:wrap"><div><b>${PY}-${q+1}</b><small>${k.dt?'Gündem en geç '+fmt(dm2(k.dt)):QL[q]}</small></div><div style="display:grid;gap:6px"><select style="width:auto;margin:0" onchange="pm(PY).ks[${q}].mo=+this.value;save()">${[0,1,2].map(i=>`<option value="${q*3+i+1}" ${k.mo==q*3+i+1?'selected':''}>${MN[q*3+i]}</option>`).join('')}</select>${ssel(k.s,`pm(PY).ks[${q}].s=this.value;save();render()`)}<input type="date" style="width:auto;margin:0" value="${k.dt||''}" onchange="pm(PY).ks[${q}].dt=this.value;save();render()"><label class="ck" style="margin:0;font-size:.85rem"><input type="checkbox" ${k.gb?'checked':''} onchange="pm(PY).ks[${q}].gb=this.checked;save();render()">Gündem bildirildi</label><button class="btn g s" onclick="openD('gb','${PY}-${q}')">Gündem yazısı</button></div></div>`).join('')+
+`<h2>Mutat toplantı · ${c('y')} yapıldı · ${c('n')} yapılmadı</h2>`+MN.map((n,j)=>`<div class="card"><b>${n}</b>${ssel(p.ms[j],`pm(PY).ms[${j}]=this.value;save();render()`)}</div>`).join('')+
+`<label>Canlı İSG anlatımı (30-40 dk, isteğe bağlı)<select onchange="pm(PY).live=+this.value;save()"><option value="0">Yok</option>${MN.map((n,j)=>p.ms[j]!='n'?`<option value="${j+1}" ${p.live==j+1?'selected':''}>${n}</option>`:'').join('')}</select></label>`}
+function ypl(){const P=pm(PY),T=['Yangın söndürücü ve acil çıkış kontrolü (cami)','Elektrik ve ısıtma güvenliği','Kaymaya karşı önlemler, abdest alanı','Acil durum ve tahliye','Minare ve çatı güvenliği, CO','Çocuk güvenliği (kurslar)','Yangın tüpü kullanımı','Ergonomi ve ofis güvenliği','Kimyasal güvenliği (temizlik)','Deprem hazırlığı','Isıtma ve CO güvenliği','Yıl değerlendirmesi ve ramak kala olaylar'];let i=0;
+return MN.map((n,j)=>{const m=j+1,a=[];if(m==1)a.push('Yıllık çalışma raporu kurula sunulur; yıllık plan onaylanır');if(P.ms[j]!='n')a.push('Mutat toplantı: '+T[i++%T.length]);if(P.ks[Math.floor(j/3)].mo==m)a.push('İSG Kurulu toplantısı');if(P.live==m)a.push('Canlı İSG anlatımı (30-40 dk, müftülük personeli)');if(m==9)a.push('Isıtma sistemi ve baca kontrolü (kış öncesi)');return n+': '+(a.join('; ')||'—')}).concat(['','Yıl boyunca: yıllık söndürücü kontrolü; tatbikatlar (tatbikat planına göre); murakıp kontrolleri; müftülük ve kurslarda risk değerlendirme ekibi ziyaretleri.'])}
+/* ---- Kenar menü, alt menü ve giriş ekranı ---- */
+const LOGO='https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Diyanet_%C4%B0%C5%9Fleri_Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1_yeni_logo.svg/250px-Diyanet_%C4%B0%C5%9Fleri_Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1_yeni_logo.svg.png';
+const IMG=c=>`<img class="${c}" src="${LOGO}" alt="Diyanet İşleri Başkanlığı" onerror="this.onerror=null;this.src='icon.svg'">`;
+const IC={home:'<path d="M3 11.5 12 4l9 7.5M5 10v10h14V10"/>',g:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .6 3.3 2.3 3.5 5.2"/>',b:'<path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>',r:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',k:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',d:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',y:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',x:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',out:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>',ch:'<path d="M9 6l6 6-6 6"/>',s:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',t:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.5"/>',c:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/>'};
+const svg=(k,z=22)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+let LG='home',US=null,UN='Misafir',UT='İSG Uzmanı';
+try{US=JSON.parse(localStorage.getItem('isgu')||'null')}catch(e){}
+/* Kenar menü: profil, ikonlu liste, rozet, çıkış, sürüm */
+function sbr(){const cur=V=='doc'?'d':V,bd=items().concat(calItems()).filter(i=>st(i.n)=='er').length;
+$('#nav').innerHTML=`<div class="sp" onclick="go('x')"><div class="av">${IMG('')}<i class="dot"></i></div><div class="pn"><b>${esc(UN)}</b><small>${esc(UT)}</small></div><span class="ch">${svg('ch',18)}</span></div>
+<div class="sl">${NAVS.map(n=>`<button class="${n[0]==cur?'a':''}" onclick="go('${n[0]}')" title="${n[1]}"><span class="si">${svg(n[0])}${n[0]=='home'&&bd?`<em>${bd}</em>`:''}</span><span class="sn">${n[1]}</span>${n[0]=='k'||n[0]=='d'?`<span class="ch">${svg('ch',16)}</span>`:''}</button>`).join('')}</div>
+<div class="sf"><button onclick="out()" title="Çıkış"><span class="si">${svg('out')}</span><span class="sn">Çıkış</span></button><small>sürüm 1.0</small></div>`}
+/* Alt menü: kayan baloncuk, zıplayan ikon (bir kez kurulur, sonra yalnızca durum güncellenir) */
+const BB=['home','s','t','k','c'];
+function bbr(){const el=$('#bb'),cur=V=='doc'?'d':V,i=BB.indexOf(cur);
+if(!el.children.length)el.innerHTML='<span class="bk"><i class="bg"></i></span><span class="bub"><i></i></span>'+BB.map(k=>`<button onclick="go('${k}')" aria-label="${NAVS.find(n=>n[0]==k)[1]}"><span class="ic">${svg(k,24)}</span><span class="lb">${NAVS.find(n=>n[0]==k)[1].split(' ')[0]}</span></button>`).join('');
+el.style.setProperty('--i',Math.max(i,0));const w=el.clientWidth;el.style.setProperty('--nx',(Math.max(i,0)*w/5+w/10-48)+'px');el.classList.toggle('none',i<0);
+[...el.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('a',j==i))}
+/* Giriş ekranı (yerel hesap: ekranı kilitler, veriyi şifrelemez) */
+async function hs(p,salt){const t=salt+p;if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=5381;for(const c of t)h=((h*33)^c.charCodeAt(0))>>>0;return 'x'+h}
+function lgr(){const hd=(t,sm)=>`<div class="lgl ${sm?'sm':''}">${IMG('')}</div><span class="eb">Zonguldak İl Müftülüğü</span><b class="t ${sm?'s':''}">${t}</b>`;
+$('#lgi').innerHTML=({
+home:()=>`${hd('İSG Paneli')}<div class="lgb"><button class="btn" onclick="LG='login';lgr()">Giriş Yap</button><button class="btn g" onclick="LG='reg';lgr()">Kayıt Ol</button><button class="lk" onclick="enter('Misafir','Misafir')">Misafir olarak devam et</button></div>`,
+login:()=>`${hd('Giriş Yap',1)}<div class="lgf">${US?`<p class="hi">Merhaba ${esc(US.n)}</p><input id="lp" type="password" placeholder="Şifre" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()">`:`<p class="hi">Kayıtlı hesap yok.</p>`}<span class="le" id="le"></span>${US?`<button class="btn" onclick="doLogin()">Giriş</button>`:`<button class="btn" onclick="LG='reg';lgr()">Kayıt Ol</button>`}<button class="btn g" onclick="LG='home';lgr()">Geri</button>${US?`<button class="lk" onclick="resetU()">Şifremi unuttum</button>`:''}</div>`,
+reg:()=>`${hd('Kayıt Ol',1)}<div class="lgf"><input id="rn" placeholder="Ad soyad" autocomplete="name"><input id="ru" placeholder="Unvan (İSG Uzmanı)"><input id="rp" type="password" placeholder="Şifre (en az 4 karakter)" autocomplete="new-password" onkeydown="if(event.key=='Enter')doReg()"><span class="le" id="le"></span><button class="btn" onclick="doReg()">Kayıt Ol</button><button class="btn g" onclick="LG='home';lgr()">Geri</button></div>`})[LG]()}
+async function doLogin(){const h=await hs($('#lp').value,US.s);if(h==US.h)enter(US.n,US.t);else{$('#le').textContent='Şifre yanlış';$('#lp').select()}}
+async function doReg(){const n=$('#rn').value.trim(),p=$('#rp').value;if(!n||p.length<4){$('#le').textContent='Ad soyad ve en az 4 karakterli şifre girin';return}
+const salt=uid();US={n,t:$('#ru').value.trim()||'İSG Uzmanı',s:salt,h:await hs(p,salt)};try{localStorage.setItem('isgu',JSON.stringify(US))}catch(e){}enter(US.n,US.t)}
+function resetU(){if(confirm('Hesap silinsin mi? Uygulama verileriniz silinmez.')){try{localStorage.removeItem('isgu')}catch(e){}US=null;LG='reg';lgr()}}
+function enter(n,t,fast){UN=n;UT=t;try{sessionStorage.setItem('isgs',JSON.stringify({n,t}))}catch(e){}render();const l=$('#lg');if(fast)l.style.display='none';else{l.classList.add('out');setTimeout(()=>l.style.display='none',650)}}
+function out(){try{sessionStorage.removeItem('isgs')}catch(e){}document.body.classList.remove('o');LG='home';const l=$('#lg');l.classList.add('out');l.style.display='flex';lgr();void l.offsetWidth;l.classList.remove('out')}
+function lgInit(){addEventListener('resize',bbr);try{const o=JSON.parse(localStorage.getItem('saha1')||'null');if(o&&!S.tp.length&&!localStorage.getItem('sahaok')){S.tp=o.r||[];S.c=Object.assign({},o.c);localStorage.setItem('sahaok','1');save()}}catch(e){}let ss=null;try{ss=JSON.parse(sessionStorage.getItem('isgs')||'null')}catch(e){}if(ss)enter(ss.n,ss.t,1);else lgr()}
+/* ---- Saha kontrolü, tespit defteri, çeyreklik rapor, takvim (saha.html'den taşındı) ---- */
+const SCL={'Cami':['Şadırvan/abdesthane zemini kaymaz mı?','Elektrik panosu kilitli ve uyarı levhalı mı?','Minare kapısı kilitli mi?','Yangın tüpü güncel ve erişilebilir mi?','Halı altı ısıtma/kablolar güvenli mi?','Paratoner kontrolü güncel mi?'],
+"Kur'an kursu (4-6 yaş)":['Prizlerde çocuk koruyucu kapak var mı?','Dolap ve kitaplıklar duvara sabitli mi?','Temizlik kimyasalları kilitli/ulaşılamaz yerde mi?','Pencere güvenlik kilitleri sağlam mı?','Merdiven korkuluk açıklıkları güvenli mi?','Keskin köşe koruyucuları mevcut mu?'],
+'Hafızlık yurdu':['Ranza korkuluk/merdiven güvenliği uygun mu?','Acil çıkış yönlendirmeleri ve ışıklı levhalar çalışıyor mu?','Kaçış yolları/yangın merdiveni boş mu?','Mutfakta gaz dedektörü ve davlumbaz temizliği uygun mu?','Gece nöbetçisinin acil durum bilgisi var mı?'],
+'Müftülük binası':['Ergonomi ve ekran/kablo düzeni güvenli mi?','Yangın tüpleri kontrol tarihli mi?','Elektrik panosu önünde yalıtkan paspas var mı?','Acil durum toplanma alanı levhası var mı?','Dosya dolapları sabitlenmiş mi?']};
+const CAL=['Elektrik tesisatı / topraklama ölçümü','Paratoner kontrolü','Yangın tüpü dolumu','Kazan dairesi / asansör muayenesi','Yıllık tatbikat'];
+const TIPS=[['Yangın tüpü kullanımı',['Pimi çek, hortumu ateşin tabanına doğrult','Kolu sık, süpürür gibi püskürt','Sırtın çıkışa dönük olsun, yayılırsa uzaklaş']],['Kaygan zemin ve düşmeler',['Islak zemine uyarı levhası koy','Kaymaz paspas ve ayakkabılık kullan','Dökülen suyu hemen sil']],['Elektrik güvenliği',['Islak elle prize dokunma','Uzatma kablosuna fazla cihaz bağlama','Hasarlı kabloyu kullanma, bildir']],['Ergonomi',['Ekran göz hizasında olsun','Her saat başı kısa mola ver','Ağır yükü bacaklarla kaldır']],['Deprem anında çök-kapan-tutun',['Çök, başını koru, sağlam masaya tutun','Pencere ve devrilecek eşyadan uzak dur','Sarsıntı bitince merdivenle tahliye et']],['Acil tahliye',['Çıkış yollarını hep açık tut','Toplanma alanını herkes bilsin','Asansörü kullanma, sakin ol']],['İlkyardım temelleri',['Önce kendi ve ortam güvenliği','112\'yi ara, bilinci kontrol et','Kanamada temiz bezle baskı uygula']],['Kimyasal güvenliği',['Etiketsiz şişe kullanma','Kimyasalları karıştırma','Kilitli ve çocuktan uzak sakla']],['Yüksekte çalışma (minare/çatı)',['Emniyet kemeri ve eşlikçi şart','Rüzgârlı ve ıslak havada çıkma','Merdiveni sabitle, tek başına çalışma']],['Isınma ve CO zehirlenmesi',['Soba ve kazan odasını havalandır','Baş ağrısı, bulantıda hemen dışarı çık','CO dedektörü kullan']],['Kesici ve el aletleri',['Doğru alet, doğru iş','Koruyucu eldiven ve gözlük tak','Kullanım sonrası yerine kaldır']],['Çocuklarda güvenlik',['Küçük parça ve boğulma riskini gider','Pencere, priz, ilaç erişimini kapat','Giriş-çıkışta teslim kontrolü yap']]];
+let SC={ad:'',tur:'Cami',a:{}},QQ=null;
+const toast=t=>{const e=$('#ts');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)};
+const cp2=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally(()=>toast('Kopyalandı'))};
+const calItems=()=>CAL.map((t,i)=>({t,k:'Hatırlatıcı',b:'',g:null,d:null,n:(S.c[i]||{}).d,ok:(S.c[i]||{}).ok})).filter(x=>x.n&&!x.ok);
+/* Saha: birim seç, maddeleri işaretle, uygun değilse not + fotoğraf + resmi bildirim */
+function vSh(){const L=SCL[SC.tur]||[];
+return `<label>Birim adı<input list="bl" value="${esc(SC.ad)}" placeholder="Örn: Merkez Camii" oninput="shName(this.value)"></label><datalist id="bl">${S.b.map(b=>`<option value="${esc(b.n)}">`).join('')}</datalist>
+<label>Birim türü<select onchange="SC.tur=this.value;SC.a={};render()">${opt(BT,SC.tur)}</select></label>`+
+L.map((t,i)=>{const a=SC.a[i]||{};return `<div class="card c"><b>${esc(t)}</b><div class="seg">${[['u','Uygun'],['e','Uygun Değil'],['n','Uygulanamaz']].map(o=>`<button class="${o[0]} ${a.s==o[0]?'on':''}" onclick="shSet(${i},'${o[0]}')">${o[1]}</button>`).join('')}</div>`+
+(a.s=='e'?`<textarea placeholder="Kısa açıklama" style="margin-top:10px" oninput="SC.a[${i}].n=this.value">${esc(a.n)}</textarea><label class="btn g s">📷 Fotoğraf<input type="file" accept="image/*" capture="environment" hidden onchange="shPic(${i},this.files[0])"></label>${a.img?`<img class="th" src="${a.img}" alt="">`:''}<div style="margin-top:10px">${a.ok?chip('ok','Kaydedildi ✓'):`<button class="btn" style="width:100%" onclick="shRec(${i})">Resmi Bildirim Oluştur &amp; Kaydet</button>`}</div>`:'')+`</div>`}).join('')}
+function shName(v){SC.ad=v;const b=S.b.find(x=>x.n==v);if(b&&b.t!=SC.tur){SC.tur=b.t;SC.a={};render()}}
+function shSet(i,v){SC.a[i]=Object.assign(SC.a[i]||{},{s:v});render()}
+/* Fotoğrafı canvas ile küçültüp JPEG olarak sıkıştırır */
+function shPic(i,f){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);SC.a[i].img=c.toDataURL('image/jpeg',.55);URL.revokeObjectURL(u);render()};im.src=u}
+function shRec(i){const a=SC.a[i];if(!SC.ad.trim()){alert('Önce birim adını yazın.');scrollTo(0,0);return}
+S.tp.push({id:uid(),d:today(),b:SC.ad.trim(),t:SC.tur,m:SCL[SC.tur][i],n:(a.n||'').trim(),img:a.img||'',st:'b'});a.ok=true;save();render();toast('Kaydedildi')}
+/* Tespitler: Onaylı Defter metni, giderildi, sil */
+const dtx=r=>`${fmt(r.d)} tarihinde ${r.b} biriminde yapılan saha gözetiminde; '${r.m}${r.n?' – '+r.n:''}' hususu tespit edilmiştir. 6331 sayılı İSG Kanunu kapsamında gerekli önlemin idarece alınması ve giderilmesi hususunu arz ederim.`;
+const gt=id=>S.tp.find(r=>r.id==id);
+function vT2(){return S.tp.length?S.tp.slice().reverse().map(r=>`<div class="card c"><div class="top"><b>${esc(r.m)}</b>${r.st=='g'?chip('ok','Giderildi'):chip('er','Bekliyor')}</div><small>${fmt(r.d)} · ${esc(r.b)} · ${esc(r.t)}</small>${r.n?`<p style="margin:8px 0 0">${esc(r.n)}</p>`:''}${r.img?`<img class="th" src="${r.img}" alt="">`:''}<div class="row" style="margin-top:10px"><button class="btn s" onclick="cp2(dtx(gt('${r.id}')))">Defter metnini kopyala</button><button class="btn g s" onclick="tTog('${r.id}')">${r.st=='g'?'Geri aç':'Giderildi'}</button><button class="btn g s" onclick="tDel('${r.id}')">Sil</button></div></div>`).join(''):
+`<div class="card c"><p class="mu">Henüz tespit yok. Saha ekranında "Uygun Değil" seçip kaydedin.</p><button class="btn" onclick="tDemo()">Örnek kayıt ekle</button></div>`}
+function tTog(id){const r=gt(id);r.st=r.st=='g'?'b':'g';save();render()}
+function tDel(id){if(confirm('Kayıt silinsin mi?')){S.tp=S.tp.filter(r=>r.id!=id);save();render()}}
+function tDemo(){S.tp.push({id:uid(),d:today(),b:'Örnek Camii',t:'Cami',m:'Minare kapısı kilitli mi?',n:'Kapı kilidi bozuk (örnek)',img:'',st:'b'},{id:uid(),d:today(),b:'Örnek Kurs',t:"Kur'an kursu (4-6 yaş)",m:'Prizlerde çocuk koruyucu kapak var mı?',n:'Örnek kayıt',img:'',st:'g'});save();render()}
+/* Çeyreklik kurul özet raporu */
+const QN=['Ocak–Mart','Nisan–Haziran','Temmuz–Eylül','Ekim–Aralık'];
+function qRows(){const [y,q]=QQ.split('-').map(Number);return S.tp.filter(r=>{const d=new Date(r.d);return d.getFullYear()==y&&Math.floor(d.getMonth()/3)+1==q})}
+function qTxt(){const L=qRows(),[y,q]=QQ.split('-'),g=L.filter(r=>r.st=='g').length;
+let t=`İSG KURULU ÇEYREKLİK ÖZET RAPORU\nDönem: ${y} – ${q}. Çeyrek (${QN[q-1]})\nToplam tespit: ${L.length} | Giderilen: ${g} | İdarede bekleyen: ${L.length-g}\n`;
+const B={};L.forEach(r=>(B[r.b]=B[r.b]||[]).push(r));
+Object.keys(B).forEach(b=>{t+=`\nBİRİM: ${b}\n`+B[b].map(r=>` • [${r.st=='g'?'Giderildi':'Bekliyor'}] ${r.m}${r.n?' – '+r.n:''} (${fmt(r.d)})`).join('\n')+'\n'});
+return t+(L.length?'':'\nBu dönemde kayıt yok.\n')}
+function qrep(){const n=new Date(),y=n.getFullYear();if(!QQ)QQ=y+'-'+(Math.floor(n.getMonth()/3)+1);
+const o=[];[y,y-1].forEach(Y=>[4,3,2,1].forEach(Q=>o.push(Y+'-'+Q)));const L=qRows(),g=L.filter(r=>r.st=='g').length;
+return `<h2 class="rp">Çeyreklik özet raporu</h2><label class="np">Dönem<select onchange="QQ=this.value;render()">${o.map(x=>`<option value="${x}" ${x==QQ?'selected':''}>${x.split('-')[0]} – ${x.split('-')[1]}. Çeyrek</option>`).join('')}</select></label>
+<div class="grid rp" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><div class="stat"><b>${L.length}</b>Toplam tespit</div><div class="stat"><b>${g}</b>Giderilen</div><div class="stat"><b>${L.length-g}</b>Bekleyen</div></div>
+<div class="card c rp"><pre>${esc(qTxt())}</pre></div><div class="np row" style="margin-top:0"><button class="btn" onclick="cp2(qTxt())">Raporu kopyala</button><button class="btn g" onclick="prRep()">Yazdır / PDF</button></div>`}
+function prRep(){const f=()=>{document.body.classList.remove('pr');removeEventListener('afterprint',f)};document.body.classList.add('pr');addEventListener('afterprint',f);print()}
+/* Takvim ve notlar */
+function vCal(){return CAL.map((t,i)=>{const c=S.c[i]||{},d=c.d,dy=d?(new Date(d)-new Date(today()))/864e5:null;
+const ch=c.ok?chip('ok','Yapıldı'):d?(dy<0?chip('er','Gecikti'):dy<=30?chip('wa','Yaklaşıyor'):''):'';
+return `<div class="card c"><div class="top"><b>${t}</b>${ch}</div><label>Son tarih<input type="date" value="${d||''}" onchange="calS(${i},'d',this.value)"></label><label class="ck"><input type="checkbox" ${c.ok?'checked':''} onchange="calS(${i},'ok',this.checked)">Yapıldı</label></div>`}).join('')+
+`<h2>Aylık kısa eğitim kartları</h2>`+TIPS.map(t=>`<details><summary>${t[0]}</summary><ul>${t[1].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}
+function calS(i,k,v){S.c[i]=Object.assign(S.c[i]||{},{[k]:v});save();render()}
+const NAVS=[['home','Panel'],['s','Saha'],['t','Tespitler'],['g','Gruplar'],['b','Yapılar'],['r','Kayıtlar'],['k','Kurul ve plan'],['d','Şablonlar'],['c','Takvim ve notlar'],['y','Yıllık rapor'],['x','Ayarlar']];
+function go(v){V=v;document.body.classList.remove('o');$('#hb').setAttribute('aria-expanded','false');render();scrollTo(0,0)}
+function render(){
+sbr();bbr();
+const tt=(NAVS.find(n=>n[0]==V)||[0,'Şablon'])[1];
+$('#fab').style.display=(V=='x'||V=='y'||V=='d'||V=='doc'||V=='k'||V=='s'||V=='t'||V=='c')?'none':'';
+$('#v').innerHTML=(V=='home'?'':`<div class="pg">${tt}</div>`)+({home:vHome,g:vG,b:vB,r:vR,y:vY,x:vX,d:vD,doc:vDoc,k:vKu,s:vSh,t:vT2,c:vCal})[V]();
+}
+const empty=t=>`<p class="mu">${t}</p>`;
+function row(i){return `<div class="card"><div><b>${esc(i.t)}</b><small>${esc(i.g?gn(i.g):bn(i.b)||'Genel')} · Son: ${fmt(i.d)}</small></div>${chip(st(i.n),fmt(i.n))}</div>`}
+function vHome(){
+const it=items(),by=(a,b)=>a.n<b.n?-1:1,L=it.filter(i=>i.t!=KURUL).concat(calItems()),er=L.filter(i=>st(i.n)=='er').sort(by),wa=L.filter(i=>st(i.n)=='wa').sort(by);
+const miss=S.g.map(g=>({g,m:reqs(g).filter(t=>!it.some(i=>i.g==g.id&&i.t==t))})).filter(x=>x.m.length);
+const docs=[];S.b.forEach(b=>DOCB.forEach(t=>{if(!it.some(i=>i.t==t&&i.b==b.id))docs.push(t+' – '+b.n)}));DOCG.forEach(t=>{if(!it.some(i=>i.t==t))docs.push(t)});
+const ku=it.filter(i=>i.t==KURUL)[0];
+const op=S.b.map(b=>{const r=S.r.filter(r=>r.b==b.id&&r.cl).sort((a,c)=>a.d<c.d?1:-1)[0];return r?{b,r,e:Object.keys(r.cl).filter(k=>r.cl[k]=='e')}:null}).filter(x=>x&&x.e.length);
+const cm=new Date().getMonth()+1,P0=pm(new Date().getFullYear()),bu=[P0.ms[cm-1]=='p'&&'Mutat toplantı',(K0=>K0.s=='p'&&K0.mo==cm&&'İSG Kurulu')(P0.ks[Math.floor((cm-1)/3)]),P0.live==cm&&'Canlı anlatım'].filter(Boolean);
+const buc=bu.length?`<div class="card"><div><b>Bu ay</b><small>${MN[cm-1]}</small></div><div>${bu.map(x=>chip('wa',x)).join('')}</div></div>`:'';
+const TP=S.tp.filter(r=>r.st!='g'),kmiss=S.mem.ku.filter(m=>!S.r.some(x=>x.t==KT&&(x.mm||[]).includes(m.id))),tn=S.r.filter(r=>['Eğitim','Tatbikat','Toplantı'].includes(r.k)&&!r.tf);
+const kg=[];[new Date().getFullYear(),PY].filter((y,i,a)=>a.indexOf(y)==i).forEach(y=>pm(y).ks.forEach((k,q)=>{if(k.dt&&!k.gb&&k.s=='p'){const dl=dm2(k.dt),dd=(new Date(dl)-new Date(today()))/864e5;if(dd<=5&&(new Date(k.dt)-new Date(today()))/864e5>=-1)kg.push({y,q,k,dl,dd})}}));
+const sec=(t,a)=>a.length?`<h2>${t}</h2>`+a.join(''):'';
+const none=!kg.length&&!kmiss.length&&!tn.length&&!TP.length&&!er.length&&!wa.length&&!op.length&&!docs.length&&!miss.length&&ku&&st(ku.n)=='ok';
+return `<div class="grid"><div class="stat ${er.length?'er':''}"><b>${er.length}</b>Geciken</div><div class="stat ${wa.length?'wa':''}"><b>${wa.length}</b>Yaklaşan</div></div>
+<div class="card" style="margin-top:10px" onclick="openR('','${KURUL}')"><div><b>İSG Kurulu</b><small>${ku?'Son: '+fmt(ku.d):'Toplantı kaydı yok'}</small></div>${ku?chip(st(ku.n),fmt(ku.n)):chip('er','Ekle')}</div>`+
+buc+(none?'<div class="card"><b>Her şey yolunda</b>'+chip('ok','✓')+'</div>':'')+
+sec('Geciken',er.map(row))+sec('Yaklaşan',wa.map(row))+
+sec('Açık eksikler',op.map(x=>`<div class="card c" onclick="openR('${x.r.id}')"><b>${esc(x.b.n)}</b><small>${fmt(x.r.d)}</small>${x.e.map(t=>`<div style="color:var(--er)">• ${esc(t)}</div>`).join('')}</div>`))+
+sec('Bekleyen tespitler',TP.length?[`<div class="card" onclick="go('t')"><div><b>${TP.length} tespit idarede bekliyor</b><small>Defter metni için dokunun</small></div>${chip('er',TP.length)}</div>`]:[])+
+sec('Eksik belge ve kontrol',docs.map(d=>`<div class="card"><b>${esc(d)}</b>${chip('er','yok')}</div>`))+
+sec('Kurul gündemi',kg.map(x=>`<div class="card" onclick="openD('gb','${x.y}-${x.q}')"><div><b>${x.y}-${x.q+1} kurul gündemi</b><small>Toplantı ${fmt(x.k.dt)} · en geç ${fmt(x.dl)}</small></div>${x.dd<0?chip('er','Gecikti'):chip('wa',x.dd<=0?'Bugün':x.dd+' gün')}</div>`))+
+sec('Kurul üyesi eğitimi',kmiss.length?[`<div class="card" onclick="go('k')"><div><b>İSG Kurulu üyeleri</b><small>${kmiss.length} kişinin eğitim kaydı yok</small></div>${chip('er',kmiss.length)}</div>`]:[])+
+sec('Tutanak dosyalama',tn.length?[`<div class="card" onclick="go('r')"><div><b>${tn.length} kaydın tutanağı İSG dosyasında değil</b><small>Kayıtlar'dan işaretleyin</small></div>${chip('wa',tn.length)}</div>`]:[])+
+sec('Eksik kayıtlar',miss.map(x=>`<div class="card c" onclick="openG('${x.g.id}')"><b>${esc(gn(x.g.id))}</b>${x.m.map(t=>chip('er',t)).join('')}</div>`))}
+const gch=(g,it)=>{const a=reqs(g).map(t=>{const i=it.find(i=>i.g==g.id&&i.t==t);return i?(st(i.n)=='ok'?'':chip(st(i.n),t+': '+fmt(i.n))):chip('er',t+': yok')}).join('');return a||chip('ok','Tamam')};
+function vG(){const it=items();
+return (S.g.length?'':`<button class="btn" onclick="defG()">Varsayılan grupları ekle</button>`)+
+S.g.map(g=>`<div class="card c" onclick="openG('${g.id}')"><b>${esc(g.g)}</b> <small>${+g.c||0} kişi${g.b?' · '+esc(bn(g.b)):''}</small>${gch(g,it)}</div>`).join('')}
+function defG(){Object.keys(DEF).forEach(n=>S.g.push({id:uid(),g:n,c:0,b:'',req:[...DEF[n]]}));save();render()}
+function vB(){return (S.b.map(b=>`<div class="card" onclick="openB('${b.id}')"><div><b>${esc(b.n)}</b><small>${esc(b.t)}${b.c?' · '+esc(b.c):''}</small></div></div>`).join('')||empty('Yapı yok.'))}
+function vR(){
+const L=S.r.filter(r=>FK=='Tümü'||r.k==FK).sort((a,b)=>a.d<b.d?1:-1);
+return `<div class="fl">${['Tümü',...KINDS].map(k=>`<button class="btn s ${k==FK?'':'g'}" onclick="FK='${k}';render()">${k}</button>`).join('')}</div>`+
+(L.map(r=>{const n=addM(r.d,r.m);return `<div class="card" onclick="openR('${r.id}')"><div><b>${esc(r.t)}</b><small>${esc(r.k)} · ${esc(bn(r.b)||'Genel')} · ${fmt(r.d)}${r.gg&&r.gg.length?' · '+r.gg.length+' grup':''}${r.q?' · '+r.q+' kişi':''}</small></div><div style="text-align:right">${n?chip(st(n),fmt(n)):chip('ok','Tek sefer')}${['Eğitim','Tatbikat','Toplantı'].includes(r.k)?(r.tf?chip('ok','Dosyada'):chip('wa','Tutanak?')):''}</div></div>`}).join('')||empty('Kayıt yok.'))}
+function vY(){
+const ys=[...new Set(S.r.map(r=>r.d.slice(0,4)).concat(String(new Date().getFullYear())))].sort().reverse();
+const L=S.r.filter(r=>r.d.slice(0,4)==YR).sort((a,b)=>a.d<b.d?-1:1);
+return `<div class="np"><label>Yıl<select onchange="YR=this.value;render()">${ys.map(y=>`<option ${y==YR?'selected':''}>${y}</option>`).join('')}</select></label><div class="row"><button class="btn" onclick="print()">Yazdır / PDF</button></div></div>
+<h2>Yıllık çalışma raporu ${YR}</h2><p class="who">İşveren: ${esc(S.s.iv||'—')} · İşveren vekili: ${esc(S.s.vk||'—')}</p>`+
+(KINDS.map(k=>{const a=L.filter(r=>r.k==k);return a.length?`<h2>${k} (${a.length})</h2>`+a.map(r=>`<div class="card c"><b>${esc(r.t)}</b><small>${fmt(r.d)} · ${esc(bn(r.b)||'Genel')}${r.gg&&r.gg.length?' · '+r.gg.map(gn).map(esc).join(', ')+(r.q?' ('+r.q+' kişi)':''):''}</small>${cle(r)}${r.o?`<small style="white-space:pre-wrap">${esc(r.o)}</small>`:''}</div>`).join(''):''}).join('')||empty('Kayıt yok.'))}
+function vX(){return `<h2>Kurum bilgisi</h2><label>İşveren<input value="${esc(S.s.iv)}" onchange="S.s.iv=this.value;save()"></label><label>İşveren vekili<input value="${esc(S.s.vk)}" onchange="S.s.vk=this.value;save()"></label>
+<h2>Yedekleme</h2>
+<div class="row"><button class="btn" onclick="exp()">Yedeği indir</button><label class="btn g" style="margin:0">Yedeği yükle<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label></div>
+${ip?'<h2>Uygulama</h2><button class="btn" onclick="ip.prompt()">Ana ekrana ekle</button>':''}
+
+`}
+function dlg(h){$('#dlg').innerHTML='<button class="x" type="button" aria-label="Kapat" onclick="$(\'#dlg\').close()">✕</button>'+h;$('#dlg').showModal()}
+const cl=`<button class="btn g" type="button" onclick="$('#dlg').close()">Kapat</button>`;
+const opt=(a,v)=>a.map(o=>`<option ${o==v?'selected':''}>${esc(o)}</option>`).join('');
+const bsel=(id,v)=>`<select id="${id}"><option value="">— Yapı —</option>${S.b.map(b=>`<option value="${b.id}" ${b.id==v?'selected':''}>${esc(b.n)}</option>`).join('')}</select>`;
+const delb=(t,id)=>id?`<button class="btn d" type="button" onclick="del('${t}','${id}')">Sil</button>`:'';
+function openB(id){const b=S.b.find(x=>x.id==id)||{n:'',t:BT[0],c:''};
+dlg(`<h3>${id?'Yapı':'Yeni yapı'}</h3><label>Adı<input id="bn" value="${esc(b.n)}"></label><label>Türü<select id="bt">${opt(BT,b.t)}</select></label><label>Not<input id="bc" value="${esc(b.c)}"></label>
+<div class="row"><button class="btn" onclick="saveB('${id||''}')">Kaydet</button>${delb('b',id)}${cl}</div>`)}
+function saveB(id){const n=$('#bn').value.trim();if(!n)return $('#bn').focus();const o={n,t:$('#bt').value,c:$('#bc').value.trim()};
+if(id)Object.assign(S.b.find(x=>x.id==id),o);else S.b.push({id:uid(),...o});save();$('#dlg').close();render()}
+function openG(id){const g=S.g.find(x=>x.id==id)||{g:Object.keys(DEF)[0],c:0,b:''};window._rq=new Set(g.req||DEF[g.g]||BASE);
+dlg(`<h3>${id?'Grup':'Yeni grup'}</h3><label>Grup adı<input id="gg" list="gl" value="${esc(g.g)}"></label><datalist id="gl">${Object.keys(DEF).map(x=>`<option value="${esc(x)}">`).join('')}</datalist><label>Kişi sayısı<input type="number" id="gc" min="0" inputmode="numeric" value="${g.c}"></label><label>Yapı${bsel('gb',g.b)}</label>
+<label>Zorunlu takip</label><div id="rql">${ALLREQ.map(t=>`<label class="ck"><input type="checkbox" value="${esc(t)}" ${_rq.has(t)?'checked':''} onchange="this.checked?_rq.add(this.value):_rq.delete(this.value)">${esc(t)}</label>`).join('')}</div>
+<div class="row"><button class="btn" onclick="saveG('${id||''}')">Kaydet</button>${delb('g',id)}${cl}</div>`);
+$('#gg').oninput=e=>{const d=DEF[e.target.value];if(d){_rq.clear();d.forEach(t=>_rq.add(t));document.querySelectorAll('#rql input').forEach(i=>i.checked=_rq.has(i.value))}}}
+function saveG(id){const n=$('#gg').value.trim();if(!n)return $('#gg').focus();const o={g:n,c:Math.max(0,+$('#gc').value||0),b:$('#gb').value,req:[..._rq]};
+if(id)Object.assign(S.g.find(x=>x.id==id),o);else S.g.push({id:uid(),...o});save();$('#dlg').close();render()}
+let PP=new Set(),MM=new Set();
+function openR(id,tp){const x=tp&&TPL.find(y=>y.t==tp),r=S.r.find(x=>x.id==id)||{k:x?x.k:'Eğitim',t:x?x.t:'',d:today(),m:x?x.m:12,b:'',gg:[],q:'',o:''};PP=new Set(r.gg||[]);MM=new Set(r.mm||[]);
+dlg(`<h3>${id?'Kayıt':'Yeni kayıt'}</h3><label>Tür<select id="rk">${opt(KINDS,r.k)}</select></label>
+<label>Başlık<input id="rt" list="tl" value="${esc(r.t)}"></label><datalist id="tl">${TPL.map(x=>`<option value="${esc(x.t)}">`).join('')}</datalist>
+<label>Yapı${bsel('rb',r.b)}</label><label>Tarih<input type="date" id="rd" value="${r.d}"></label>
+<label>Tekrar (ay, 0 = tek sefer)<input type="number" id="rm" min="0" inputmode="numeric" value="${r.m}"></label><div id="pl"></div><div id="cs"></div>
+<label class="ck" id="tfw"><input type="checkbox" id="tf" ${r.tf?'checked':''}>Katılım tutanağı İSG dosyasında</label>
+<label>Not / kararlar<textarea id="ro">${esc(r.o)}</textarea></label>
+<div class="row"><button class="btn" onclick="saveR('${id||''}')">Kaydet</button>${delb('r',id)}${id&&['Eğitim','Tatbikat','Toplantı'].includes(r.k)?`<button class="btn g" type="button" onclick="$('#dlg').close();openD('kt','${id}')">Katılım tutanağı</button>`:''}${cl}</div>`);
+$('#rt').oninput=e=>{const x=TPL.find(y=>y.t==e.target.value);if(x){$('#rk').value=x.k;$('#rm').value=x.m;ref()}};
+$('#rk').onchange=ref;$('#rb').onchange=ref;window._q=r.q;window._cl=Object.assign({},r.cl);ref()}
+function ref(){pl();cs();$('#tfw').style.display=['Eğitim','Tatbikat','Toplantı'].includes($('#rk').value)?'':'none'}
+function cs(){const h=$('#cs');if($('#rk').value!='Saha ziyareti'){h.innerHTML='';return}const b=S.b.find(x=>x.id==$('#rb').value);if(!b){h.innerHTML=empty('Kontrol listesi için yapı seçin.');return}
+const L=$('#rt').value=='Murakıp kontrolü'?MUR:CL.ortak.concat(CL[b.t]||[]);window._cll=L;
+h.innerHTML=`<label>Saha kontrol listesi – ${esc(b.t)}</label>`+L.map((t,i)=>`<div class="ck" style="display:block;border-bottom:1px solid var(--bd);padding:8px 0"><span style="font-weight:400">${esc(t)}</span><select onchange="_cl[_cll[${i}]]=this.value"><option value="">—</option>${[['u','Uygun'],['e','Eksik'],['n','Uygulanamaz']].map(o=>`<option value="${o[0]}" ${_cl[t]==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`).join('')}
+function pl(){const h=$('#pl');if(!PK.includes($('#rk').value)){h.innerHTML='';return}
+if($('#rt').value==KT){h.innerHTML='<label>Katılan kurul üyeleri</label>'+(S.mem.ku.map(m=>`<label class="ck"><input type="checkbox" value="${m.id}" ${MM.has(m.id)?'checked':''} onchange="this.checked?MM.add(this.value):MM.delete(this.value)">${esc(m.n)} <small style="display:inline">(${esc(m.r)})</small></label>`).join('')||empty('Önce kurul üyelerini ekleyin.'));return}const b=$('#rb').value,L=S.g.filter(g=>!b||!g.b||g.b==b);
+h.innerHTML=`<label>Katılan gruplar <button class="btn g s" type="button" onclick="allP()">Tümünü seç</button></label>`+(L.map(g=>`<label class="ck"><input type="checkbox" value="${g.id}" ${PP.has(g.id)?'checked':''} onchange="this.checked?PP.add(this.value):PP.delete(this.value)">${esc(gn(g.id))}</label>`).join('')||empty('Grup yok.'))+`<label>Katılan kişi<input type="number" id="rq" min="0" inputmode="numeric" value="${esc(window._q||'')}"></label>`}
+function allP(){document.querySelectorAll('#pl input[type=checkbox]').forEach(i=>{i.checked=true;PP.add(i.value)})}
+function saveR(id){const t=$('#rt').value.trim();if(!t)return $('#rt').focus();const k=$('#rk').value,q=$('#rq');
+const o={t,k,b:$('#rb').value,d:$('#rd').value||today(),m:Math.max(0,+$('#rm').value||0),gg:PK.includes(k)&&t!=KT?[...PP]:[],mm:t==KT?[...MM]:[],tf:$('#tf').checked,cl:k=='Saha ziyareti'?{..._cl}:undefined,q:PK.includes(k)&&q?q.value:'',o:$('#ro').value.trim()};
+if(id)Object.assign(S.r.find(x=>x.id==id),o);else S.r.push({id:uid(),...o});save();$('#dlg').close();render()}
+function del(t,id){if(!confirm('Silinsin mi?'))return;S[t]=S[t].filter(x=>x.id!=id);if(t=='g')S.r.forEach(r=>r.gg=(r.gg||[]).filter(x=>x!=id));if(t=='b'){S.g.forEach(g=>{if(g.b==id)g.b=''});S.r.forEach(r=>{if(r.b==id)r.b=''})}save();$('#dlg').close();render()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='isg-yedek-'+today()+'.json';a.click()}
+function imp(f){if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.b)||!Array.isArray(d.g)||!Array.isArray(d.r))throw 0;if(confirm('Mevcut veriler yedekle değiştirilsin mi?')){S=Object.assign({s:{iv:'',vk:''},mem:{ku:[],rd:[]},pm:{},rk:{},tp:[],c:{}},d);save();go('home')}}catch(e){alert('Geçerli bir yedek dosyası değil.')}})}
+$('#fab').onclick=()=>({home:()=>openR(''),g:()=>openG(''),b:()=>openB(''),r:()=>openR('')})[V]();
+$('#hb').onclick=()=>{if(matchMedia('(min-width:900px)').matches){document.body.classList.toggle('c');return}const o=document.body.classList.toggle('o');$('#hb').setAttribute('aria-expanded',o)};
+$('#ov').onclick=()=>go(V);
+const T=()=>document.documentElement.dataset.t;
+function setT(t){document.documentElement.dataset.t=t;try{localStorage.setItem('isgt',t)}catch(e){}$('meta[name=theme-color]').content=t=='dark'?'#16121f':'#fbf5f0'}
+let t0=null;try{t0=localStorage.getItem('isgt')}catch(e){}
+setT(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#th').onclick=()=>setT(T()=='dark'?'light':'dark');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(V=='x')render()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();lgInit();
+</script>
+</body>
+</html>
