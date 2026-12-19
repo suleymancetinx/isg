@@ -16,17 +16,11 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Roboto,Arial,Helvetica,sans-serif;padding-bottom:96px}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--tx)}
-header h1{flex:1;margin:0;font-size:1.25rem;font-weight:700}
 .ib{background:none;border:0;color:inherit;font-size:1.4rem;width:44px;height:44px;border-radius:50%;cursor:pointer}
 .ib:hover{background:var(--bd)}
-.ib:focus-visible,.btn:focus-visible,.nav button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ib:focus-visible,.btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .hb{display:grid;gap:6px;place-content:center;justify-items:start}.hb i{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;transition:.25s}.hb i:nth-child(2){width:13px}
 body.o .hb i:nth-child(1){transform:translateY(4.25px) rotate(45deg)}body.o .hb i:nth-child(2){width:22px;transform:translateY(-4.25px) rotate(-45deg)}
-.nav{position:fixed;inset:0 auto 0 0;width:min(270px,80vw);background:var(--card);z-index:7;padding:calc(18px + env(safe-area-inset-top)) 12px 16px;transform:translateX(-105%);transition:transform .22s;border-radius:0 22px 22px 0;box-shadow:0 0 40px #0004}
-body.o .nav{transform:none}
-.brand{font-weight:800;font-size:1.25rem;color:var(--pr);padding:4px 14px 16px}
-.nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);font:inherit;padding:13px 16px;border-radius:14px;cursor:pointer;margin-bottom:2px}
-.nav button.a{background:var(--pr);color:var(--pt);font-weight:700}
 .ov{position:fixed;inset:0;background:#0006;z-index:6;display:none}body.o .ov{display:block}
 main{max-width:720px;margin:0 auto;padding:6px 14px 14px}
 h2{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:26px 4px 8px}
@@ -58,7 +52,7 @@ textarea{min-height:110px}
 
 pre{white-space:pre-wrap;font:inherit;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{:root[data-t]{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#999;--sh:none}header,.nav,.ov,.fab,.np,dialog{display:none!important}body{padding:0}.card{break-inside:avoid;border:1px solid #999}}
+@media print{:root[data-t]{--bg:#fff;--card:#fff;--tx:#000;--mu:#444;--bd:#999;--sh:none}header,.ov,.fab,.np,dialog{display:none!important}body{padding:0}.card{break-inside:avoid;border:1px solid #999}}
 
 /* ---- Modern görünüm, fill-up hover, alt bilgi ---- */
 :root{--pd:#0a5c55}:root[data-t=dark]{--pd:#5eead4}
@@ -77,9 +71,6 @@ body{background:radial-gradient(800px 300px at 50% -140px,color-mix(in srgb,var(
 .btn.g:active{color:var(--pt)}
 @media(hover:hover){.btn:hover{background-size:100% 100%}.btn.g:hover{color:var(--pt)}.fab:hover{transform:scale(1.07)}}
 .fab,.fab:hover,.fab:active{background:var(--pr);background-size:auto}
-.nav button{background:linear-gradient(var(--bd),var(--bd)) no-repeat bottom/100% 0;transition:background-size .25s}
-@media(hover:hover){.nav button:hover{background-size:100% 100%}}
-.nav button.a{background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 65%,#06b6d4))}
 footer{max-width:720px;margin:0 auto;padding:18px 18px calc(110px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mu)}
 footer a{color:var(--pr);font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
 .hr{display:inline-block;animation:hbt 1.3s infinite}
@@ -266,12 +257,7 @@ const DEF={'İdari personel':[...BASE],'Teknik ve yardımcı hizmetler':[...BASE
 const ALLREQ=['Temel İSG eğitimi','Yangın eğitimi','İlkyardım eğitimi','Hijyen eğitimi','Kimyasal güvenliği eğitimi','Defansif sürüş eğitimi'];
 const reqs=g=>(g.req||DEF[g.g]||BASE).filter(t=>ALLREQ.includes(t));
 const KT='İSG Kurulu üyeleri eğitimi',KURUL='İSG Kurulu toplantısı',DOCB=['Yangın söndürücü kontrolü','Yangın / tahliye tatbikatı','Risk değerlendirmesi raporu','Acil durum planı'],DOCG=['Yıllık çalışma planı','Yıllık değerlendirme raporu'];
-const TPL=[['Temel İSG eğitimi','Eğitim',36],['Yangın eğitimi','Eğitim',12],['İlkyardım eğitimi','Eğitim',36],['Hijyen eğitimi','Eğitim',12],['Kimyasal güvenliği eğitimi','Eğitim',12],['Defansif sürüş eğitimi','Eğitim',12],['İSG Kurulu üyeleri eğitimi','Eğitim',0],['Çalışan temsilcisi / destek elemanı eğitimi','Eğitim',0],['İşe başlama eğitimi','Eğitim',0],['Yangın / tahliye tatbikatı','Tatbikat',12],['Deprem tatbikatı','Tatbikat',12],['Yangın söndürücü kontrolü','Periyodik kontrol',12],['Elektrik tesisatı / topraklama','Periyodik kontrol',12],['Paratoner','Periyodik kontrol',12],['Kazan / kalorifer / doğalgaz','Periyodik kontrol',12],['Asansör','Periyodik kontrol',12],['Yangın algılama sistemi','Periyodik kontrol',12],[KURUL,'Toplantı',3],['Diğer toplantı','Toplantı',0],['Yıllık çalışma planı','Belge',12],['Yıllık değerlendirme raporu','Belge',12],['Risk değerlendirmesi raporu','Belge',72],['Acil durum planı','Belge',72],['Murakıp kontrolü','Saha ziyareti',3],['Saha ziyareti','Saha ziyareti',6]].map(x=>({t:x[0],k:x[1],m:x[2]}));
-const CL={ortak:['Acil çıkış kapıları açık, kilitsiz ve işaretli','Kaçış yolları ve merdivenlerde engel yok','Söndürücüler yerinde, dolu, kontrol tarihi geçerli','Yangın algılama / yangın dolabı çalışır durumda','Acil aydınlatma ve yönlendirme levhaları var','Elektrik panosu kapalı ve düzenli, kaçak akım rölesi ve topraklama var','Uzatma kablosu / çoklu priz yüklenmesi ve hasarlı kablo yok','Isıtma cihazı, soba veya kazan güvenli, CO riski kontrol altında','Zemin kaymaz, merdivenlerde korkuluk ve tutamak var','İlkyardım dolabı tam ve tarihleri geçerli','Acil durum planı ve toplanma alanı panoda asılı','Depo ve istif düzeni, yangın yükü makul','Temizlik kimyasalları etiketli ve kilitli saklanıyor','Risk değerlendirmesi ve eğitim kayıtları mevcut'],
-'Müftülük binası':['Ofis ergonomisi: ekran, koltuk, masa düzeni','Arşiv rafları duvara sabit, devrilme riski yok','Arşiv ve depoda yangın yükü kontrol altında','Jeneratör ve elektrik odası düzenli, yetkisiz giriş yok','Asansör periyodik kontrol etiketi geçerli','Ziyaretçi girişi ve bina güvenliği düzenli','Klima ve havalandırma bakımı yapılmış','Servis aracı: bakım, ilkyardım seti, yangın tüpü','Çay ocağı: elektrikli cihaz, sıcak su güvenliği','Dolap ve cihazlar deprem için sabitlenmiş'],
-'Cami':['Şadırvan ve abdest alanı zemini kaymaz','Ayakkabılık ve giriş düzeni güvenli','Cuma ve bayram kalabalığı için çıkış kapıları yeterli ve rahat açılıyor','Minare ve çatı erişimi korumalı (kapı, korkuluk, aydınlatma)','Yüksekte çalışma ekipmanı (emniyet kemeri vb.) mevcut','Ses sistemi kabloları ve panosu güvenli','Isıtma sistemi ve baca kontrol edilmiş','Halı kaldırma ve taşıma güvenli yapılıyor','Yaşlı ve engelli erişimi var (rampa, tutamak)','Mum, buhur ve tütsü kullanımı güvenli','Mahfil merdiveni ve korkuluğu sağlam','Paratoner kontrolü yapılmış'],
-"Kur'an kursu (4-6 yaş)":['Prizler çocuk korumalı','Keskin köşeler ve camlar korumalı','Pencere ve balkonlar kilitli, korkuluklu','Kapılarda parmak sıkışma önleyici var','Merdivende çocuk korkuluğu ve kaymaz zemin var','İlaç ve temizlik malzemeleri çocuk erişiminde değil','Isıtıcı ve sıcak yüzeyler korumalı','Tuvalet ve lavabo hijyenik, çocuk boyuna uygun','Giriş-çıkış ve çocuk teslim kontrolü düzenli','Tahliye planı küçük çocuğa uygun, sınıf başı sorumlu belli','Küçük parça ve boğulma riski olan oyuncak yok','İlkyardım eğitimi almış personel var','Mutfak varsa gıda hijyeni sağlanıyor'],
-'Hafızlık yurdu':['Yatakhanede duman dedektörü çalışıyor','Gece kaçış yolları açık, kapılar kilitli değil','Ranza korkuluk ve merdivenleri sağlam','Gece nöbetçisi ve acil durum telefonları belli','Yatakhane kapasitesi ve havalandırması uygun','Elektrikli ısıtıcı, şarj ve çoklu priz kullanımı kontrol altında','Mutfak: doğalgaz/LPG, davlumbaz yağ birikimi, yangın battaniyesi','Gıda hijyeni, personel sağlık raporu ve portör muayenesi','Çamaşırhane makine ve kablo güvenliği','Banyo zemini kaymaz, sıcak su haşlanma riski yok','Giriş-çıkış denetimi ve kamera sistemi var','Bulaşıcı hastalık için revir / ayrı yatma düzeni var']};
+const TPL=[['Temel İSG eğitimi','Eğitim',36],['Yangın eğitimi','Eğitim',12],['İlkyardım eğitimi','Eğitim',36],['Hijyen eğitimi','Eğitim',12],['Kimyasal güvenliği eğitimi','Eğitim',12],['Defansif sürüş eğitimi','Eğitim',12],['İSG Kurulu üyeleri eğitimi','Eğitim',0],['Çalışan temsilcisi / destek elemanı eğitimi','Eğitim',0],['İşe başlama eğitimi','Eğitim',0],['Yangın / tahliye tatbikatı','Tatbikat',12],['Deprem tatbikatı','Tatbikat',12],['Yangın söndürücü kontrolü','Periyodik kontrol',12],['Elektrik tesisatı / topraklama','Periyodik kontrol',12],['Paratoner','Periyodik kontrol',12],['Kazan / kalorifer / doğalgaz','Periyodik kontrol',12],['Asansör','Periyodik kontrol',12],['Yangın algılama sistemi','Periyodik kontrol',12],[KURUL,'Toplantı',3],['Diğer toplantı','Toplantı',0],['Mutat toplantı','Toplantı',0],['Yıllık çalışma planı','Belge',12],['Yıllık değerlendirme raporu','Belge',12],['Risk değerlendirmesi raporu','Belge',72],['Acil durum planı','Belge',72],['Murakıp kontrolü','Saha ziyareti',3],['Saha ziyareti','Saha ziyareti',6]].map(x=>({t:x[0],k:x[1],m:x[2]}));
 const cle=r=>{const e=Object.keys(r.cl||{}).filter(k=>r.cl[k]=='e');return e.length?`<small style="color:var(--er)">Eksik: ${esc(e.join('; '))}</small>`:''};
 const addM=(d,m)=>{if(!m)return null;const x=new Date(d);x.setMonth(x.getMonth()+ +m);return x.toISOString().slice(0,10)};
 const st=n=>{if(!n)return'ok';const d=(new Date(n)-new Date(today()))/864e5;return d<0?'er':d<=60?'wa':'ok'};
@@ -295,10 +281,10 @@ function openD(k,id){DK=k;DB=id||'';go('doc')}
 function docT(){const bb=DB=='cami'?{n:'……',t:'Cami'}:S.b.find(x=>x.id==DB)||{},iv=S.s.iv||'……',vk=S.s.vk||'……',y=new Date().getFullYear();
 const H=t=>`${t}\nİşveren: ${iv}  |  İşveren vekili: ${vk}\nHazırlayan (İSG uzmanı): ……\nTarih: ${fmt(today())}\n\n`,N='\n\nNot: Örnek şablondur; birime göre tamamlayın, güncel mevzuata göre kontrol edin.';
 const ML=k=>S.mem[k].length?S.mem[k].map((m,i)=>`${i+1}. ${m.n} – ${m.r}`).join('\n'):'1. ……\n2. ……\n3. ……',P=pm(PY);
-if(DK=='kt'){const r=S.r.find(x=>x.id==DB)||{},bb=S.b.find(x=>x.id==r.b)||{},ttl=r.k=='Tatbikat'?'TATBİKAT':r.k=='Toplantı'?'TOPLANTI':'EĞİTİM';
+if(DK=='kt'){const r=S.r.find(x=>x.id==DB)||{},bb=S.b.find(x=>x.id==r.b)||{},ttl=r.k=='Tatbikat'?'TATBİKAT':r.k=='Toplantı'?'TOPLANTI':'EĞİTİM',ev=r.k=='Tatbikat'?'Tatbikatı yöneten':r.k=='Toplantı'?'Toplantıyı yöneten':'Eğitimi veren',eg=r.k&&r.k!='Eğitim';
 const ids=(r.mm&&r.mm.length)?r.mm:(r.t==KURUL?S.mem.ku.map(m=>m.id):[]),ppl=ids.map(id=>S.mem.ku.find(m=>m.id==id)).filter(Boolean),n=Math.max(ppl.length,+r.q||0,10);
 let rows='';for(let i=0;i<n;i++){const p=ppl[i];rows+=`${i+1}. ${p?p.n+' ('+p.r+')':'……………………………'}   İmza: ………\n`}
-return `${ttl} KATILIM TUTANAĞI\n\nKonu: ${r.t||'……'}\nYer: ${bb.n||'……'}\nTarih: ${r.d?fmt(r.d):'……'}     Süre: …… ders saati\nYöntem: [ ] Yüz yüze   [ ] Uzaktan   [ ] Karma\nEğitimi veren (ad soyad / unvan): ……\nKonu başlıkları: ${r.o||'……'}\n${r.gg&&r.gg.length?'Katılan gruplar: '+r.gg.map(gn).join(', ')+'\n':''}\nKATILIMCILAR\n${rows}\nEğitimi veren: ……   İmza: ……\nİşveren / vekili: ${vk}   İmza: ……\n\nNot: Bu tutanak İSG dosyasında saklanır; eğitim belgeleri çalışanın özlük dosyasında bulunur.`}
+return `${ttl} KATILIM TUTANAĞI\n\nKonu: ${r.t||'……'}\nYer: ${bb.n||'……'}\nTarih: ${r.d?fmt(r.d):'……'}     Süre: ${eg?'……':'…… ders saati'}\n${eg?'':'Yöntem: [ ] Yüz yüze   [ ] Uzaktan   [ ] Karma\n'}${ev} (ad soyad / unvan): ……\n${eg?'Gündem / notlar':'Konu başlıkları'}: ${r.o||'……'}\n${r.gg&&r.gg.length?'Katılan gruplar: '+r.gg.map(gn).join(', ')+'\n':''}\nKATILIMCILAR\n${rows}${r.k=='Tatbikat'?'\nGörülen eksiklikler: ……\nYapılacak düzenlemeler: ……\n':''}\n${ev}: ……   İmza: ……\nİşveren / vekili: ${vk}   İmza: ……\n\nNot: Bu tutanak İSG dosyasında saklanır; eğitim belgeleri çalışanın özlük dosyasında bulunur.`}
 if(DK=='gb'){const [yy,qq]=DB.split('-').map(Number),k=pm(yy).ks[qq]||{};
 return H('İSG KURULU TOPLANTI GÜNDEM BİLDİRİMİ')+`Toplantı: ${yy}-${qq+1} (${QL[qq]})
 Toplantı tarihi / saati / yeri: ${k.dt?fmt(k.dt):'……'} / …… / ……
@@ -388,6 +374,7 @@ Toplanma alanı: ……
 ${ex}
 
 4. ACİL DURUM EKİPLERİ (ad soyad – telefon)
+(Az tehlikeli işyerinde her 50 çalışana en az bir destek elemanı görevlendirilir.)
 Söndürme: ……
 Kurtarma: ……
 Koruma: ……
@@ -435,8 +422,8 @@ const ssel=(v,f)=>`<select style="width:auto;margin:0" onchange="${f}">${SO.map(
 function vKu(){const p=pm(PY),c=a=>p.ms.filter(x=>x==a).length;
 return qrep()+mem('ku','İSG Kurulu üyeleri')+mem('rd','Risk değerlendirme ekibi (müftülük ve kurslar)')+
 `<h2>Toplantı planı</h2><div class="fl">${[PY-1,PY,PY+1].map(y=>`<button class="btn s ${y==PY?'':'g'}" onclick="PY=${y};render()">${y}</button>`).join('')}</div>`+
-`<h2>İSG Kurulu (3 ayda bir)</h2>`+p.ks.map((k,q)=>`<div class="card" style="flex-wrap:wrap"><div><b>${PY}-${q+1}</b><small>${k.dt?'Gündem en geç '+fmt(dm2(k.dt)):QL[q]}</small></div><div style="display:grid;gap:6px"><select style="width:auto;margin:0" onchange="pm(PY).ks[${q}].mo=+this.value;save()">${[0,1,2].map(i=>`<option value="${q*3+i+1}" ${k.mo==q*3+i+1?'selected':''}>${MN[q*3+i]}</option>`).join('')}</select>${ssel(k.s,`pm(PY).ks[${q}].s=this.value;save();render()`)}<input type="date" style="width:auto;margin:0" value="${k.dt||''}" onchange="pm(PY).ks[${q}].dt=this.value;save();render()"><label class="ck" style="margin:0;font-size:.85rem"><input type="checkbox" ${k.gb?'checked':''} onchange="pm(PY).ks[${q}].gb=this.checked;save();render()">Gündem bildirildi</label><button class="btn g s" onclick="openD('gb','${PY}-${q}')">Gündem yazısı</button></div></div>`).join('')+
-`<h2>Mutat toplantı · ${c('y')} yapıldı · ${c('n')} yapılmadı</h2>`+MN.map((n,j)=>`<div class="card"><b>${n}</b>${ssel(p.ms[j],`pm(PY).ms[${j}]=this.value;save();render()`)}</div>`).join('')+
+`<h2>İSG Kurulu (3 ayda bir)</h2>`+p.ks.map((k,q)=>`<div class="card" style="flex-wrap:wrap"><div><b>${PY}-${q+1}</b><small>${k.dt?'Gündem en geç '+fmt(dm2(k.dt)):QL[q]}</small></div><div style="display:grid;gap:6px"><select style="width:auto;margin:0" onchange="pm(PY).ks[${q}].mo=+this.value;save()">${[0,1,2].map(i=>`<option value="${q*3+i+1}" ${k.mo==q*3+i+1?'selected':''}>${MN[q*3+i]}</option>`).join('')}</select>${ssel(k.s,`pm(PY).ks[${q}].s=this.value;save();render();if(this.value=='y'&&confirm('Toplantı kaydı (tutanak) eklensin mi?'))openR('','${KURUL}')`)}<input type="date" style="width:auto;margin:0" value="${k.dt||''}" onchange="pm(PY).ks[${q}].dt=this.value;save();render()"><label class="ck" style="margin:0;font-size:.85rem"><input type="checkbox" ${k.gb?'checked':''} onchange="pm(PY).ks[${q}].gb=this.checked;save();render()">Gündem bildirildi</label><button class="btn g s" onclick="openD('gb','${PY}-${q}')">Gündem yazısı</button></div></div>`).join('')+
+`<h2>Mutat toplantı · ${c('y')} yapıldı · ${c('n')} yapılmadı</h2>`+MN.map((n,j)=>`<div class="card"><b>${n}</b>${ssel(p.ms[j],`pm(PY).ms[${j}]=this.value;save();render();if(this.value=='y'&&confirm('Toplantı kaydı (tutanak) eklensin mi?'))openR('','Mutat toplantı')`)}</div>`).join('')+
 `<label>Canlı İSG anlatımı (30-40 dk, isteğe bağlı)<select onchange="pm(PY).live=+this.value;save()"><option value="0">Yok</option>${MN.map((n,j)=>p.ms[j]!='n'?`<option value="${j+1}" ${p.live==j+1?'selected':''}>${n}</option>`:'').join('')}</select></label>`}
 function ypl(){const P=pm(PY),T=['Yangın söndürücü ve acil çıkış kontrolü (cami)','Elektrik ve ısıtma güvenliği','Kaymaya karşı önlemler, abdest alanı','Acil durum ve tahliye','Minare ve çatı güvenliği, CO','Çocuk güvenliği (kurslar)','Yangın tüpü kullanımı','Ergonomi ve ofis güvenliği','Kimyasal güvenliği (temizlik)','Deprem hazırlığı','Isıtma ve CO güvenliği','Yıl değerlendirmesi ve ramak kala olaylar'];let i=0;
 return MN.map((n,j)=>{const m=j+1,a=[];if(m==1)a.push('Yıllık çalışma raporu kurula sunulur; yıllık plan onaylanır');if(P.ms[j]!='n')a.push('Mutat toplantı: '+T[i++%T.length]);if(P.ks[Math.floor(j/3)].mo==m)a.push('İSG Kurulu toplantısı');if(P.live==m)a.push('Canlı İSG anlatımı (30-40 dk, müftülük personeli)');if(m==9)a.push('Isıtma sistemi ve baca kontrolü (kış öncesi)');return n+': '+(a.join('; ')||'—')}).concat(['','Yıl boyunca: yıllık söndürücü kontrolü; tatbikatlar (tatbikat planına göre); murakıp kontrolleri; müftülük ve kurslarda risk değerlendirme ekibi ziyaretleri.'])}
@@ -448,7 +435,7 @@ const svg=(k,z=22)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="n
 let LG='home',US=null,UN='Misafir',UT='İSG Uzmanı';
 try{US=JSON.parse(localStorage.getItem('isgu')||'null')}catch(e){}
 /* Kenar menü: profil, ikonlu liste, rozet, çıkış, sürüm */
-function sbr(){const cur=V=='doc'?'d':V,bd=items().concat(calItems()).filter(i=>st(i.n)=='er').length;
+function sbr(){const cur=V=='doc'?'d':V,bd=items().filter(i=>i.t!=KURUL).concat(calItems()).filter(i=>st(i.n)=='er').length;
 $('#nav').innerHTML=`<div class="sp" onclick="go('x')"><div class="av">${IMG('')}<i class="dot"></i></div><div class="pn"><b>${esc(UN)}</b><small>${esc(UT)}</small></div><span class="ch">${svg('ch',18)}</span></div>
 <div class="sl">${NAVS.map(n=>`<button class="${n[0]==cur?'a':''}" onclick="go('${n[0]}')" title="${n[1]}"><span class="si">${svg(n[0])}${n[0]=='home'&&bd?`<em>${bd}</em>`:''}</span><span class="sn">${n[1]}</span>${n[0]=='k'||n[0]=='d'?`<span class="ch">${svg('ch',16)}</span>`:''}</button>`).join('')}</div>
 <div class="sf"><button onclick="out()" title="Çıkış"><span class="si">${svg('out')}</span><span class="sn">Çıkış</span></button><small>sürüm 1.0</small></div>`}
@@ -532,24 +519,22 @@ $('#fab').style.display=(V=='x'||V=='y'||V=='d'||V=='doc'||V=='k'||V=='s'||V=='t
 $('#v').innerHTML=(V=='home'?'':`<div class="pg">${tt}</div>`)+({home:vHome,g:vG,b:vB,r:vR,y:vY,x:vX,d:vD,doc:vDoc,k:vKu,s:vSh,t:vT2,c:vCal})[V]();
 }
 const empty=t=>`<p class="mu">${t}</p>`;
-function row(i){return `<div class="card"><div><b>${esc(i.t)}</b><small>${esc(i.g?gn(i.g):bn(i.b)||'Genel')} · Son: ${fmt(i.d)}</small></div>${chip(st(i.n),fmt(i.n))}</div>`}
+function row(i){return `<div class="card"><div><b>${esc(i.t)}</b><small>${esc(i.g?gn(i.g):bn(i.b)||'Genel')}${i.d?' · Son: '+fmt(i.d):''}</small></div>${chip(st(i.n),fmt(i.n))}</div>`}
 function vHome(){
 const it=items(),by=(a,b)=>a.n<b.n?-1:1,L=it.filter(i=>i.t!=KURUL).concat(calItems()),er=L.filter(i=>st(i.n)=='er').sort(by),wa=L.filter(i=>st(i.n)=='wa').sort(by);
 const miss=S.g.map(g=>({g,m:reqs(g).filter(t=>!it.some(i=>i.g==g.id&&i.t==t))})).filter(x=>x.m.length);
 const docs=[];S.b.forEach(b=>DOCB.forEach(t=>{if(!it.some(i=>i.t==t&&i.b==b.id))docs.push(t+' – '+b.n)}));DOCG.forEach(t=>{if(!it.some(i=>i.t==t))docs.push(t)});
 const ku=it.filter(i=>i.t==KURUL)[0];
-const op=S.b.map(b=>{const r=S.r.filter(r=>r.b==b.id&&r.cl).sort((a,c)=>a.d<c.d?1:-1)[0];return r?{b,r,e:Object.keys(r.cl).filter(k=>r.cl[k]=='e')}:null}).filter(x=>x&&x.e.length);
 const cm=new Date().getMonth()+1,P0=pm(new Date().getFullYear()),bu=[P0.ms[cm-1]=='p'&&'Mutat toplantı',(K0=>K0.s=='p'&&K0.mo==cm&&'İSG Kurulu')(P0.ks[Math.floor((cm-1)/3)]),P0.live==cm&&'Canlı anlatım'].filter(Boolean);
 const buc=bu.length?`<div class="card"><div><b>Bu ay</b><small>${MN[cm-1]}</small></div><div>${bu.map(x=>chip('wa',x)).join('')}</div></div>`:'';
 const TP=S.tp.filter(r=>r.st!='g'),kmiss=S.mem.ku.filter(m=>!S.r.some(x=>x.t==KT&&(x.mm||[]).includes(m.id))),tn=S.r.filter(r=>['Eğitim','Tatbikat','Toplantı'].includes(r.k)&&!r.tf);
 const kg=[];[new Date().getFullYear(),PY].filter((y,i,a)=>a.indexOf(y)==i).forEach(y=>pm(y).ks.forEach((k,q)=>{if(k.dt&&!k.gb&&k.s=='p'){const dl=dm2(k.dt),dd=(new Date(dl)-new Date(today()))/864e5;if(dd<=5&&(new Date(k.dt)-new Date(today()))/864e5>=-1)kg.push({y,q,k,dl,dd})}}));
 const sec=(t,a)=>a.length?`<h2>${t}</h2>`+a.join(''):'';
-const none=!kg.length&&!kmiss.length&&!tn.length&&!TP.length&&!er.length&&!wa.length&&!op.length&&!docs.length&&!miss.length&&ku&&st(ku.n)=='ok';
+const none=!kg.length&&!kmiss.length&&!tn.length&&!TP.length&&!er.length&&!wa.length&&!docs.length&&!miss.length&&ku&&st(ku.n)=='ok';
 return `<div class="grid"><div class="stat ${er.length?'er':''}"><b>${er.length}</b>Geciken</div><div class="stat ${wa.length?'wa':''}"><b>${wa.length}</b>Yaklaşan</div></div>
 <div class="card" style="margin-top:10px" onclick="openR('','${KURUL}')"><div><b>İSG Kurulu</b><small>${ku?'Son: '+fmt(ku.d):'Toplantı kaydı yok'}</small></div>${ku?chip(st(ku.n),fmt(ku.n)):chip('er','Ekle')}</div>`+
 buc+(none?'<div class="card"><b>Her şey yolunda</b>'+chip('ok','✓')+'</div>':'')+
 sec('Geciken',er.map(row))+sec('Yaklaşan',wa.map(row))+
-sec('Açık eksikler',op.map(x=>`<div class="card c" onclick="openR('${x.r.id}')"><b>${esc(x.b.n)}</b><small>${fmt(x.r.d)}</small>${x.e.map(t=>`<div style="color:var(--er)">• ${esc(t)}</div>`).join('')}</div>`))+
 sec('Bekleyen tespitler',TP.length?[`<div class="card" onclick="go('t')"><div><b>${TP.length} tespit idarede bekliyor</b><small>Defter metni için dokunun</small></div>${chip('er',TP.length)}</div>`]:[])+
 sec('Eksik belge ve kontrol',docs.map(d=>`<div class="card"><b>${esc(d)}</b>${chip('er','yok')}</div>`))+
 sec('Kurul gündemi',kg.map(x=>`<div class="card" onclick="openD('gb','${x.y}-${x.q}')"><div><b>${x.y}-${x.q+1} kurul gündemi</b><small>Toplantı ${fmt(x.k.dt)} · en geç ${fmt(x.dl)}</small></div>${x.dd<0?chip('er','Gecikti'):chip('wa',x.dd<=0?'Bugün':x.dd+' gün')}</div>`))+
@@ -566,11 +551,13 @@ function vR(){
 const L=S.r.filter(r=>FK=='Tümü'||r.k==FK).sort((a,b)=>a.d<b.d?1:-1);
 return `<div class="fl">${['Tümü',...KINDS].map(k=>`<button class="btn s ${k==FK?'':'g'}" onclick="FK='${k}';render()">${k}</button>`).join('')}</div>`+
 (L.map(r=>{const n=addM(r.d,r.m);return `<div class="card" onclick="openR('${r.id}')"><div><b>${esc(r.t)}</b><small>${esc(r.k)} · ${esc(bn(r.b)||'Genel')} · ${fmt(r.d)}${r.gg&&r.gg.length?' · '+r.gg.length+' grup':''}${r.q?' · '+r.q+' kişi':''}</small></div><div style="text-align:right">${n?chip(st(n),fmt(n)):chip('ok','Tek sefer')}${['Eğitim','Tatbikat','Toplantı'].includes(r.k)?(r.tf?chip('ok','Dosyada'):chip('wa','Tutanak?')):''}</div></div>`}).join('')||empty('Kayıt yok.'))}
+function yoz(){const p=pm(+YR),c=a=>p.ms.filter(x=>x==a).length,T=S.tp.filter(r=>r.d.slice(0,4)==YR),g=T.filter(r=>r.st=='g').length,k=p.ks.filter(x=>x.s=='y').length;
+return `<div class="card c"><b>Özet</b><small>Mutat toplantı: ${c('y')} yapıldı, ${c('n')} yapılmadı · İSG Kurulu: ${k}/4 yapıldı · Tespit: ${T.length} (giderilen ${g})</small></div>`}
 function vY(){
 const ys=[...new Set(S.r.map(r=>r.d.slice(0,4)).concat(String(new Date().getFullYear())))].sort().reverse();
 const L=S.r.filter(r=>r.d.slice(0,4)==YR).sort((a,b)=>a.d<b.d?-1:1);
 return `<div class="np"><label>Yıl<select onchange="YR=this.value;render()">${ys.map(y=>`<option ${y==YR?'selected':''}>${y}</option>`).join('')}</select></label><div class="row"><button class="btn" onclick="print()">Yazdır / PDF</button></div></div>
-<h2>Yıllık çalışma raporu ${YR}</h2><p class="who">İşveren: ${esc(S.s.iv||'—')} · İşveren vekili: ${esc(S.s.vk||'—')}</p>`+
+<h2>Yıllık çalışma raporu ${YR}</h2><p class="who">İşveren: ${esc(S.s.iv||'—')} · İşveren vekili: ${esc(S.s.vk||'—')}</p>${yoz()}`+
 (KINDS.map(k=>{const a=L.filter(r=>r.k==k);return a.length?`<h2>${k} (${a.length})</h2>`+a.map(r=>`<div class="card c"><b>${esc(r.t)}</b><small>${fmt(r.d)} · ${esc(bn(r.b)||'Genel')}${r.gg&&r.gg.length?' · '+r.gg.map(gn).map(esc).join(', ')+(r.q?' ('+r.q+' kişi)':''):''}</small>${cle(r)}${r.o?`<small style="white-space:pre-wrap">${esc(r.o)}</small>`:''}</div>`).join(''):''}).join('')||empty('Kayıt yok.'))}
 function vX(){return `<h2>Kurum bilgisi</h2><label>İşveren<input value="${esc(S.s.iv)}" onchange="S.s.iv=this.value;save()"></label><label>İşveren vekili<input value="${esc(S.s.vk)}" onchange="S.s.vk=this.value;save()"></label>
 <h2>Yedekleme</h2>
@@ -607,16 +594,16 @@ dlg(`<h3>${id?'Kayıt':'Yeni kayıt'}</h3><label>Tür<select id="rk">${opt(KINDS
 $('#rt').oninput=e=>{const x=TPL.find(y=>y.t==e.target.value);if(x){$('#rk').value=x.k;$('#rm').value=x.m;ref()}};
 $('#rk').onchange=ref;$('#rb').onchange=ref;window._q=r.q;window._cl=Object.assign({},r.cl);ref()}
 function ref(){pl();cs();$('#tfw').style.display=['Eğitim','Tatbikat','Toplantı'].includes($('#rk').value)?'':'none'}
-function cs(){const h=$('#cs');if($('#rk').value!='Saha ziyareti'){h.innerHTML='';return}const b=S.b.find(x=>x.id==$('#rb').value);if(!b){h.innerHTML=empty('Kontrol listesi için yapı seçin.');return}
-const L=$('#rt').value=='Murakıp kontrolü'?MUR:CL.ortak.concat(CL[b.t]||[]);window._cll=L;
-h.innerHTML=`<label>Saha kontrol listesi – ${esc(b.t)}</label>`+L.map((t,i)=>`<div class="ck" style="display:block;border-bottom:1px solid var(--bd);padding:8px 0"><span style="font-weight:400">${esc(t)}</span><select onchange="_cl[_cll[${i}]]=this.value"><option value="">—</option>${[['u','Uygun'],['e','Eksik'],['n','Uygulanamaz']].map(o=>`<option value="${o[0]}" ${_cl[t]==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`).join('')}
+function cs(){const h=$('#cs');if($('#rk').value!='Saha ziyareti'||$('#rt').value!='Murakıp kontrolü'){h.innerHTML='';return}
+const L=MUR;window._cll=L;
+h.innerHTML=`<label>Murakıp kontrol listesi</label>`+L.map((t,i)=>`<div class="ck" style="display:block;border-bottom:1px solid var(--bd);padding:8px 0"><span style="font-weight:400">${esc(t)}</span><select onchange="_cl[_cll[${i}]]=this.value"><option value="">—</option>${[['u','Uygun'],['e','Eksik'],['n','Uygulanamaz']].map(o=>`<option value="${o[0]}" ${_cl[t]==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`).join('')}
 function pl(){const h=$('#pl');if(!PK.includes($('#rk').value)){h.innerHTML='';return}
 if($('#rt').value==KT){h.innerHTML='<label>Katılan kurul üyeleri</label>'+(S.mem.ku.map(m=>`<label class="ck"><input type="checkbox" value="${m.id}" ${MM.has(m.id)?'checked':''} onchange="this.checked?MM.add(this.value):MM.delete(this.value)">${esc(m.n)} <small style="display:inline">(${esc(m.r)})</small></label>`).join('')||empty('Önce kurul üyelerini ekleyin.'));return}const b=$('#rb').value,L=S.g.filter(g=>!b||!g.b||g.b==b);
 h.innerHTML=`<label>Katılan gruplar <button class="btn g s" type="button" onclick="allP()">Tümünü seç</button></label>`+(L.map(g=>`<label class="ck"><input type="checkbox" value="${g.id}" ${PP.has(g.id)?'checked':''} onchange="this.checked?PP.add(this.value):PP.delete(this.value)">${esc(gn(g.id))}</label>`).join('')||empty('Grup yok.'))+`<label>Katılan kişi<input type="number" id="rq" min="0" inputmode="numeric" value="${esc(window._q||'')}"></label>`}
 function allP(){document.querySelectorAll('#pl input[type=checkbox]').forEach(i=>{i.checked=true;PP.add(i.value)})}
 function saveR(id){const t=$('#rt').value.trim();if(!t)return $('#rt').focus();const k=$('#rk').value,q=$('#rq');
 const o={t,k,b:$('#rb').value,d:$('#rd').value||today(),m:Math.max(0,+$('#rm').value||0),gg:PK.includes(k)&&t!=KT?[...PP]:[],mm:t==KT?[...MM]:[],tf:$('#tf').checked,cl:k=='Saha ziyareti'?{..._cl}:undefined,q:PK.includes(k)&&q?q.value:'',o:$('#ro').value.trim()};
-if(id)Object.assign(S.r.find(x=>x.id==id),o);else S.r.push({id:uid(),...o});save();$('#dlg').close();render()}
+if(id)Object.assign(S.r.find(x=>x.id==id),o);else{S.r.push({id:uid(),...o});if(t=='Murakıp kontrolü'&&o.cl)Object.keys(o.cl).filter(c=>o.cl[c]=='e').forEach(m=>S.tp.push({id:uid(),d:o.d,b:bn(o.b)||'Cami (yapı seçilmedi)',t:(S.b.find(x=>x.id==o.b)||{}).t||'Cami',m,n:'Murakıp kontrolü',img:'',st:'b'}))}save();$('#dlg').close();render()}
 function del(t,id){if(!confirm('Silinsin mi?'))return;S[t]=S[t].filter(x=>x.id!=id);if(t=='g')S.r.forEach(r=>r.gg=(r.gg||[]).filter(x=>x!=id));if(t=='b'){S.g.forEach(g=>{if(g.b==id)g.b=''});S.r.forEach(r=>{if(r.b==id)r.b=''})}save();$('#dlg').close();render()}
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='isg-yedek-'+today()+'.json';a.click()}
 function imp(f){if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.b)||!Array.isArray(d.g)||!Array.isArray(d.r))throw 0;if(confirm('Mevcut veriler yedekle değiştirilsin mi?')){S=Object.assign({s:{iv:'',vk:''},mem:{ku:[],rd:[]},pm:{},rk:{},tp:[],c:{}},d);save();go('home')}}catch(e){alert('Geçerli bir yedek dosyası değil.')}})}
